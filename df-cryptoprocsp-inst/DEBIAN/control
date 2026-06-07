@@ -1,0 +1,8 @@
+Package: df-cryptoprocsp-inst
+Version: 5.0.13600-astra1
+Architecture: all
+Maintainer: local <local@local.loc>
+Installed-Size: 39500
+Section: admin
+Priority: optional
+Description: Скрипт установки КриптоПРО

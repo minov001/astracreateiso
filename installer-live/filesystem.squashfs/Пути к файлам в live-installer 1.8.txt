@@ -1,0 +1,413 @@
+squashfs-root - каталог распакованного файла filesystem.squashfs с live системой.
+
+Список актуален для astralinux 1.8.5.46
+
+-------------------
+#Открытый ключ, которым подписан репозиторий
+.../etc/apt/trusted.gpg.d/astrainstall.asc
+
+-------------------
+#Файл скрипта, если планируется добавление возможности переноса системы на btrfs subvolume в конце установки.
+.../usr/sbin/btrfs-autocreate-subvol.sh
+
+-------------------
+
+#Доп.настройки (добавление чекбоксов в раздел дополнительных настроек для выполнения своих опциональных команд на финальном этапе установки):
+.../usr/lib/python3/dist-packages/astra_installer_converter/convert.py
+
+Добавлено в def additional_settings (до опций астры):
+'custom-enable-composit': ['custom-enable-composit', 'Enable composit manager', 'Включить композит менеджер'],
+'custom-install-bitrix': ['custom-install-bitrix', 'Install bitrix', 'Установить bitrix'],
+'custom-install-spravki-bk': ['custom-install-spravki-bk', 'Install Spravki bk', 'Установить Справки БК'],
+'custom-install-spo-anketa': ['custom-install-spo-anketa', 'Install SPO Anketa', 'Установить СПО Анкета ГС (МС)'],
+'custom-enable-fstrim': ['custom-enable-fstrim', 'Enable fstrim', 'Включить fstrim'],
+'custom-install-mount-smb': ['custom-install-mount-smb', 'Mount smb share', 'Смонтировать общие каталоги через smb'],
+'custom-install-mount-pam': ['custom-install-mount-pam', 'Mount pam share', 'Смонтировать общие каталоги через pam'],
+'custom-install-mount-autofs': ['custom-install-mount-autofs', 'Mount autofs share', 'Смонтировать общие каталоги через autofs'],
+'custom-install-cryptopro': ['custom-install-cryptopro', 'Install CryptoPro CSP', 'Установить CryptoPro CSP'],
+'custom-install-gosplugin': ['custom-install-gosplugin', 'Install gosplugin', 'Установить Госплагин'],
+'custom-install-r7office': ['custom-install-r7office', 'Install R7 office', 'Установить R7 office'],
+'custom-install-assistant': ['custom-install-assistant', 'Install Assistant', 'Установить Ассистент'],
+'custom-install-grandsmeta': ['custom-install-grandsmeta', 'Install grandsmeta', 'Установить ГРАНД-Смета'],
+'custom-install-virtualbox': ['custom-install-virtualbox', 'Install VirtualBox', 'Установить VirtualBox'],
+'custom-repo-frozen-astra': ['custom-repo-frozen-astra', 'Add frozen repository Astra', 'Добавить frozen репозиторий Astra'],
+'custom-repo-local': ['custom-repo-local', 'Add local repository', 'Добавить локальный репозиторий'],
+'custom-repo-local-astra': ['custom-repo-local-astra', 'Add local repository Astra', 'Добавить локальный репозиторий Astra'],
+'custom-update-chromiumgost': ['custom-update-chromiumgost', 'Update chromium-gost from repository github', 'Установка chromium-gost из репозитория github'],
+
+Добавлено в def additional_settings (после опций астры):
+'custom-install-kvm': ['custom-install-kvm', 'Install KVM', 'Установить KVM'],
+'custom-install-kvm-guest': ['custom-install-kvm-guest', 'Install kvm guest components', 'Установить гостевые компоненты KVM'],
+'custom-change-remote-con-settings': ['custom-change-remote-con-settings', 'Changing remote connection settings', 'Настройка удаленных подключений'],
+'custom-install-ad-sssd': ['custom-install-ad-sssd', 'Install fly-admin-ad-sssd', 'Установить fly-admin-ad-sssd'],
+'custom-exec-latest-cmd': ['custom-exec-latest-cmd', 'Run script end of the installation', 'Выполнить скрипт в конце установки'],
+'custom-transfer-system-to-btrfs-subvolume': ['custom-transfer-system-to-btrfs-subvolume', 'Transfer system to btrfs subvolume', 'Перенос системы на btrfs subvolume'],
+
+.../usr/lib/python3/dist-packages/astra_installer/settings/security_feature.py
+
+Добавлено в class SecurityFeature (до опций астры):
+'custom-enable-composit': 'Enable composit manager',
+'custom-install-bitrix': 'Install bitrix',
+'custom-install-spravki-bk': 'Install Spravki bk',
+'custom-install-spo-anketa': 'Install SPO Anketa',
+'custom-enable-fstrim': 'Enable fstrim',
+'custom-install-mount-smb': 'Mount smb share',
+'custom-install-mount-pam': 'Mount pam share',
+'custom-install-mount-autofs': 'Mount autofs share',
+'custom-install-cryptopro': 'Install CryptoPro CSP',
+'custom-install-gosplugin': 'Install gosplugin',
+'custom-install-r7office': 'Install R7 office',
+'custom-install-assistant': 'Install Assistant',
+'custom-install-grandsmeta': 'Install grandsmeta',
+'custom-install-virtualbox': 'Install VirtualBox',
+'custom-repo-frozen-astra': 'Add frozen repository Astra',
+'custom-repo-local': 'Add local repository',
+'custom-repo-local-astra': 'Add local repository Astra',
+'custom-update-chromiumgost': 'Update chromium-gost from repository github',
+
+Добавлено в class SecurityFeature (после опций астры):
+'custom-install-kvm': 'Install KVM',
+'custom-install-kvm-guest': 'Install kvm guest components',
+'custom-change-remote-con-settings': 'Changing remote connection settings',
+'custom-install-ad-sssd': 'Install fly-admin-ad-sssd',
+'custom-exec-latest-cmd': 'Run script end of the installation',
+'custom-transfer-system-to-btrfs-subvolume': 'Transfer system to btrfs subvolume',
+
+.../usr/lib/python3/dist-packages/astra_installer/configs/common/common.conf.yaml
+
+Добавлено в security_features (до опций астры):
+- id: custom-enable-composit
+    name:
+      ~: Enable composit manager
+      ru_RU: Включить композит менеджер
+    desc:
+      ~: Enable composit manager
+      ru_RU: Включить композит менеджер
+- id: custom-install-bitrix
+    name:
+      ~: Install bitrix
+      ru_RU: Установить bitrix
+    desc:
+      ~: Install bitrix
+      ru_RU: Установить bitrix
+- id: custom-install-spravki-bk
+    name:
+      ~: Install Spravki bk
+      ru_RU: Установить Справки БК
+    desc:
+      ~: Install Spravki bk
+      ru_RU: Установить Справки БК
+- id: custom-install-spo-anketa
+    name:
+      ~: Install SPO Anketa
+      ru_RU: Установить СПО Анкета ГС (МС)
+    desc:
+      ~: Install SPO Anketa
+      ru_RU: Установить СПО Анкета ГС (МС)
+- id: custom-enable-fstrim
+    name:
+      ~: Enable fstrim
+      ru_RU: Включить fstrim
+    desc:
+      ~: Enable fstrim
+      ru_RU: Включить fstrim
+- id: custom-install-mount-smb
+    name:
+      ~: Mount smb share
+      ru_RU: Смонтировать общие каталоги через smb
+    desc:
+      ~: Mount smb share
+      ru_RU: Смонтировать общие каталоги через smb
+- id: custom-install-mount-pam
+    name:
+      ~: Mount pam share
+      ru_RU: Смонтировать общие каталоги через pam
+    desc:
+      ~: Mount pam share
+      ru_RU: Смонтировать общие каталоги через pam
+- id: custom-install-mount-autofs
+    name:
+      ~: Mount autofs share
+      ru_RU: Смонтировать общие каталоги через autofs
+    desc:
+      ~: Mount autofs share
+      ru_RU: Смонтировать общие каталоги через autofs
+- id: custom-install-cryptopro
+    name:
+      ~: Install CryptoPro CSP
+      ru_RU: Установить CryptoPro CSP
+    desc:
+      ~: Install CryptoPro CSP
+      ru_RU: Установить CryptoPro CSP
+- id: custom-install-gosplugin
+    name:
+      ~: Install gosplugin
+      ru_RU: Установить Госплагин
+    desc:
+      ~: Install gosplugin
+      ru_RU: Установить Госплагин
+- id: custom-install-r7office
+    name:
+      ~: Install R7 office
+      ru_RU: Установить R7 office
+    desc:
+      ~: Install R7 office
+      ru_RU: Установить R7 office
+- id: custom-install-assistant
+    name:
+      ~: Install Assistant
+      ru_RU: Установить Ассистент
+    desc:
+      ~: Install Assistant
+      ru_RU: Установить Ассистент
+- id: custom-install-grandsmeta
+    name:
+      ~: Install grandsmeta
+      ru_RU: Установить ГРАНД-Смета
+    desc:
+      ~: Install grandsmeta
+      ru_RU: Установить ГРАНД-Смета
+- id: custom-install-virtualbox
+    name:
+      ~: Install VirtualBox
+      ru_RU: Установить VirtualBox
+    desc:
+      ~: Install VirtualBox
+      ru_RU: Установить VirtualBox
+- id: custom-repo-frozen-astra
+    name:
+      ~: Add frozen repository Astra
+      ru_RU: Добавить frozen репозиторий Astra
+    desc:
+      ~: Add frozen repository Astra
+      ru_RU: Добавить frozen репозиторий Astra
+- id: custom-repo-local
+    name:
+      ~: Add local repository
+      ru_RU: Добавить локальный репозиторий
+    desc:
+      ~: Add local repository
+      ru_RU: Добавить локальный репозиторий
+- id: custom-repo-local-astra
+    name:
+      ~: Add local repository Astra
+      ru_RU: Добавить локальный репозиторий Astra
+    desc:
+      ~: Add local repository Astra
+      ru_RU: Добавить локальный репозиторий Astra
+- id: custom-update-chromiumgost
+    name:
+      ~: Update chromium-gost from repository github
+      ru_RU: Установка chromium-gost из репозитория github
+    desc:
+      ~: Update chromium-gost from repository github
+      ru_RU: Установка или обновление chromium-gost из репозитория github
+
+Добавлено в security_features (после опций астры):
+- id: custom-install-kvm
+    name:
+      ~: Install KVM
+      ru_RU: Установить KVM
+    desc:
+      ~: Install KVM
+      ru_RU: Установить KVM
+- id: custom-install-kvm-guest
+    name:
+      ~: Install kvm guest components
+      ru_RU: Установить гостевые компоненты KVM
+    desc:
+      ~: Install kvm guest components
+      ru_RU: Установить гостевые компоненты KVM
+- id: custom-change-remote-con-settings
+    name:
+      ~: Changing remote connection settings
+      ru_RU: Настройка удаленных подключений
+    desc:
+      ~: Changing remote connection settings
+      ru_RU: Настройка удаленных подключений
+- id: custom-install-ad-sssd
+    name:
+      ~: Install fly-admin-ad-sssd
+      ru_RU: Установить fly-admin-ad-sssd
+    desc:
+      ~: Install fly-admin-ad-sssd
+      ru_RU: Установить fly-admin-ad-sssd
+- id: custom-exec-latest-cmd
+    name:
+      ~: Run script end of the installation
+      ru_RU: Выполнить скрипт в конце установки
+    desc:
+      ~: Run script end of the installation
+      ru_RU: Выполнить скрипт в конце установки
+- id: custom-transfer-system-to-btrfs-subvolume
+    name:
+      ~: System btrfs subvolume
+      ru_RU: Перенос системы на btrfs subvolume
+    desc:
+      ~: Transfer system to btrfs subvolume
+      ru_RU: Перенос системы на btrfs subvolume
+
+Добавлено в modes (features):
+- id: custom-exec-latest-cmd
+        selected: True
+        enabled: True
+        visible: False
+- id: custom-change-remote-con-settings
+        selected: True
+        enabled: True
+- id: custom-repo-frozen-astra
+        selected: True
+        enabled: True
+- id: custom-repo-local
+        selected: True
+        enabled: True
+- id: custom-repo-local-astra
+        selected: True
+        enabled: True
+-------------------
+
+#Добавление функций для выполнения:
+.../usr/lib/python3/dist-packages/astra_installer/setup/common/disk.py
+
+Добавлено в def enable_composit_manager (#Условие для композита):
+selected_features = {feature.ident for feature in SettingsManager.security.selected_features()}
+if 'custom-enable-composit' in selected_features:
+
+Добавлена новая функция в конец файла (копирование файла, если существует, из target системы в live. Файл будет существовать, если выбран перенос системы на btrfs subvolume и система удовлетворяет требованиям (скрипт custom-transfer-system-to-btrfs-subvolume).):
+def copy_uuid_system_part(self) -> None:
+    selected_features = {feature.ident for feature in SettingsManager.security.selected_features()}
+    if 'custom-transfer-system-to-btrfs-subvolume' in selected_features:
+        run_command(f'[[ -f "/tmp/uuid-system-part" ]] && rm -f "/tmp/uuid-system-part" || echo ""; [[ -f "/target/tmp/uuid-system-part" ]] && cp -v -f "/target/tmp/uuid-system-part" /tmp/ || exit 0')
+
+Добавлена новая функция в конец файла (Перенос системы после установки на btrfs subvolume, если выбрано):
+def system_transfer_btrfs_subvolume(self) -> None:
+    selected_features = {feature.ident for feature in SettingsManager.security.selected_features()}
+    if 'custom-transfer-system-to-btrfs-subvolume' in selected_features:
+        Logger.log('System transfer to btrfs subvolume')
+        run_command(f'unset LD_PRELOAD; [[ -f "/tmp/uuid-system-part" ]] && eval "/usr/sbin/btrfs-autocreate-subvol.sh -im $([[ -f "/tmp/tsbs-custom-param" ]] && cat /tmp/tsbs-custom-param || echo \'-ceb -neb "astra" -sp "/;@;space_cache=v2,nodiscard,relatime,compress=zstd:5,commit=300;0;" -sp "/home;@home;nodiscard,relatime;0;" -sp "/tmp;@tmp;nodiscard,relatime;1;" -sp "/var/cache;@varcache;nodiscard,noatime;1;" -sp "/var/log;@varlog;nodiscard,noatime;1;" -sp "/var/tmp;@vartmp;nodiscard,relatime;1;" -sp "/swap;@swap;nodiscard,noatime;1;"\')" || exit 0')
+
+Добавлена новая функция в конец файла (копирование содержимого каталога с установочного диска в корень устанавливаемой системы. Подходит для копирования, например, deb пакетов или других файлов/каталогов, где не важно сохранение исходных прав.):
+def copy_dir_contents_to_target_system(self) -> None:
+        Logger.log('Copy extra source to target system')
+        run_command(f'extra_dir="/run/live/medium/extra-source/dir_contents"; [[ -d "$extra_dir" ]] && cd "$extra_dir" || exit 0; cp -R -v -f * "/target/"')
+
+Добавлена новая функция в конец файла (копирование архива в устанавливаемую систему и распаковка его из chroot с сохранением прав.):
+def copy_extra_source_disk_to_system_after_install(self) -> None:
+        Logger.log('Copy extra source to target system')
+        run_command(f'extra_file="/run/live/medium/extra-source/after-install.tar.gz"; [[ -f "$extra_file" ]] && cp -f -v "$extra_file" /target/tmp/ || exit 0')
+        self.chroot.run_command('extra_file="/tmp/after-install.tar.gz"; [[ -f "$extra_file" ]] && tar xpvfz "$extra_file" -C / || exit 0')
+
+Добавлена новая функция в конец файла (переподключение репозитория диска):
+def update_cd_repo_in_target(self) -> None:
+        Logger.log('Update CD repo in target system')
+        self.chroot.run_command('apt-cdrom add --no-mount; apt update')
+
+.../usr/lib/python3/dist-packages/astra_installer/setup/common/setup.py
+
+Добавлено в def _create_steps(self) после .add_step(StepFactory.tasks(self.tasks))
+.add_step(StepFactory.copy_extra_source(self.disk))
+
+Добавлено в def _create_steps(self) до .add_step(StepFactory.security_settings(self.security))
+.add_step(StepFactory.update_cd_repo_in_target(self.disk))
+
+Добавлено в def _create_steps(self) после .add_step(StepFactory.umount(self.disk))
+.add_step(StepFactory.system_to_btrfs(self.disk))
+
+-------------------
+
+#Связанный с setup.py файл
+/usr/lib/python3/dist-packages/astra_installer/setup/common/setup_builder.py
+
+#Добавлено в def finalize_stage_two после disk.run_late_command()
+disk.copy_uuid_system_part()
+
+#Добавлено в конец файла
+@staticmethod
+def copy_extra_source(disk: 'DiskInstall') -> ProgressStep:
+    def action():
+            disk.copy_dir_contents_to_target_system()
+            disk.copy_extra_source_disk_to_system_after_install()
+
+    return ProgressStep(
+            name="copy_extra_source",
+            description=_('Copy extra source to target system'),
+            action=action,
+            weight=1.0
+    )
+
+@staticmethod
+def update_cd_repo_in_target(disk: 'DiskInstall') -> ProgressStep:
+    return ProgressStep(
+        name="update_cd_repo_in_target",
+        description=_('Update cd repo in target system'),
+        action=disk.update_cd_repo_in_target,
+        weight=1.0
+    )
+
+@staticmethod
+def system_to_btrfs(disk: 'DiskInstall') -> ProgressStep:
+    return ProgressStep(
+        name="system_to_btrfs",
+        description=_('Move system to btrfs subvolume'),
+        action=disk.system_transfer_btrfs_subvolume,
+        weight=1.0
+    )
+-------------------
+
+#Резервирование имен пользователей:
+.../usr/lib/python3/dist-packages/astra_installer/configs/common/reserved-usernames.yaml
+
+-------------------
+
+#Основной конфигурационный файл установщика (можно изменить многие параметры установщика по умолчанию):
+.../usr/lib/python3/dist-packages/astra_installer/configs/common/common.conf.yaml
+
+Изменено:
+username: administrator на username: localadmin
+
+-------------------
+
+#Конфигурация репозиториев для установщика:
+.../usr/lib/python3/dist-packages/astra_installer/configs/1.8_x86-64/conf.yaml
+
+-------------------
+
+#Добавление категорий ПО для установки:
+.../usr/lib/python3/dist-packages/astra_installer/settings/task.py
+
+Добавлено в class Task:
+        'Remoteconn-xrdp': 'Xrdp — remote access server',
+        'Remoteconn-X11vnc': 'X11vnc — remote access server',
+        'firefox-browser': 'Firefox Browser',
+        'chrome-gost-browser': 'Chromium-gost Browser',
+        'ya-browser': 'Yandex Browser',
+        'myoffice': 'MyOffice — document editor',
+        'Zenmapinst': 'Zenmap — GUI network scanning',
+        'Remminainst': 'Remmina — client network connection',
+        'flameshots': 'Flameshot — screenshot software',
+        'Doublecmdinst': 'Double Commander — file manager',
+        'Drawioinst': 'Draw.io — diagram and chart creation',
+        'hardinfoinst': 'Hardinfo2 — system info',
+        'gitgui': 'Git GUI',
+Удалено из class Task:
+Games, Internet, Virtualization
+
+#Разбор файла tasksel:
+.../usr/lib/python3/dist-packages/astra_installer_converter/tasksel.py
+
+Добавлено в def first:
+        'Remoteconn-xrdp': ['Xrdp — remote access server', 'Remoteconn-xrdp', 'Xrdp — сервер удаленного доступа'],
+        'Remoteconn-X11vnc': ['X11vnc — remote access server', 'Remoteconn-X11vnc', 'X11vnc — сервер удаленного доступа'],
+        'firefox-browser': ['Firefox Browser', 'firefox-browser', 'Браузер Firefox'],
+        'chrome-gost-browser': ['Chromium-gost Browser', 'chrome-gost-browser', 'Браузер Chromium-gost'],
+        'ya-browser': ['Yandex Browser', 'ya-browser', 'Браузер Яндекс'],
+        'myoffice': ['MyOffice — document editor', 'myoffice', 'МойОфис — редактор документов'],
+        'Zenmapinst': ['Zenmap — GUI network scanning', 'Zenmapinst', 'Zenmap — GUI сканирование сети'],
+        'Remminainst': ['Remmina — client network connection', 'Remminainst', 'Remmina — клиент удалённого подключения'],
+        'flameshots': ['Flameshot — screenshot software', 'flameshots', 'Flameshot — многофункциональный снимок экрана'],
+        'Doublecmdinst': ['Double Commander — file manager', 'Doublecmdinst', 'Double Commander — файловый менеджер'],
+        'Drawioinst': ['Draw.io — diagram and chart creation', 'Drawioinst', 'Draw.io — создание диаграмм и схем'],
+        'hardinfoinst': ['Hardinfo2 — system info', 'hardinfoinst', 'Hardinfo2 — информация о системе'],
+        'gitgui': ['Git GUI', 'gitgui', 'Git GUI — графический интерфейс для git'],
+Удалено из def first:
+Games, Internet, Virtualization

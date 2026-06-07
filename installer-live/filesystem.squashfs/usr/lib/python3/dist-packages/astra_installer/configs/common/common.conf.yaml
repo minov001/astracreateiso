@@ -1,0 +1,651 @@
+installer_locale:
+  all:
+    - ru_RU
+    - en_US
+  default: ru_RU
+
+system_locale:
+  all:
+    - ru_RU
+    - en_US
+  default: ru_RU
+  country_default:
+    ru:
+      - ru_RU
+      - en_US
+
+installer_products:
+  desktop:
+    name:
+      ~: Astra Linux Desktop
+      ru_RU: Astra Linux для Рабочей станции
+    install_package: ["astra-subscription-desktop"]
+  server:
+    name:
+      ~: Astra Linux Server
+      ru_RU: Astra Linux для Сервера
+    install_package: ["astra-subscription-server"]
+
+installation_modes:
+  - id: standard
+    name:
+      ~: Step by step installation
+      ru_RU: Пошаговая установка
+    description:
+        ~: For users who want to go through the system installation steps themselves
+        ru_RU: Для пользователей, которые хотят самостоятельно пройти этапы установки системы
+  - id: auto
+    name:
+      ~: Automatic installation
+      ru_RU: Автоматическая установка
+    description:
+      ~: For users who have an answer file with parameters to automate the installation
+      ru_RU: Для пользователей, у который есть файл ответов с параметрами для автоматизации установки
+  - id: oem
+    name:
+      ~: OEM installation
+      ru_RU: OEM - установка
+    description:
+      ~: For integrators who install, configure and transfer the system to the user
+      ru_RU: Для интеграторов, которые устанавливают, настраивают и передают систему пользователю
+
+#Если не объявлено, то работаем в standard режиме
+#install_mode: standard | oem
+
+# Переводить ли систему сразу в режим конечного пользователя т.е. после установки системы интегратор выполняет донастройку и передает устройство конечному пользователю.
+# True - интегратор подтверждает, что он не будет производить донастройку, после установки система будет готова к передаче конечному пользователю
+# по умолчанию False
+#oem_prepared: False
+
+# /usr/share/X11/xkb/rules/base.lst
+layout:
+  layouts:
+    all:
+      - ru
+      - us
+    default: us
+    country_default:
+      ru:
+        - us
+        - ru
+  keys:
+    all:
+      toggle:
+        ~: Right Alt
+        ru_RU: Правый Alt
+      lshift_toggle:
+        ~: Left Shift
+        ru_RU: Левый Shift
+      rshift_toggle:
+        ~: Right Shift
+        ru_RU: Правый Shift
+      ctrl_shift_toggle: 
+        ~: Ctrl+Shift
+        ru_RU: Ctrl+Shift
+      alt_shift_toggle:
+        ~: Alt+Shift
+        ru_RU: Alt+Shift
+      ctrl_alt_toggle:
+        ~: Alt+Ctrl
+        ru_RU: Alt+Ctrl
+      caps_toggle:
+        ~: Caps Lock
+        ru_RU: Caps Lock
+      lwin_toggle:
+        ~: Left Win
+        ru_RU: Левый Win
+      rwin_toggle:
+        ~: Right Win
+        ru_RU: Правый Win
+      menu_toggle:
+        ~: Menu
+        ru_RU: Меню
+      lctrl_toggle:
+        ~: Left Ctrl
+        ru_RU: Левый Ctrl
+      rctrl_toggle:
+        ~: Right Ctrl
+        ru_RU: Правый Ctrl
+      switch:
+        ~: Right Alt (while pressed)
+        ru_RU: Правый Alt только на момент нажатия
+      lwin_switch:
+        ~: Left Win (while pressed)
+        ru_RU: Левый Win только на момент нажатия
+      rwin_switch:
+        ~: Right Win (while pressed)
+        ru_RU: Правый Win только на момент нажатия
+      win_switch:
+        ~: Any Win key (while pressed)
+        ru_RU: Любой Win только на момент нажатия
+    default: alt_shift_toggle
+
+timezone_settings:
+  timezones_by_locale:
+    ru:
+      default: Europe/Moscow
+  default: Europe/Moscow
+
+ntp_settings:
+  ntp_state: False
+  ntp_server: 'ntp1.vniiftri.ru'
+
+user:
+  username: localadmin
+
+host:
+  generate_sub_name: True
+  hostname: astra
+
+disk:
+  target_path: /target
+
+repo_source: auto # auto | disk | config | sources
+
+repo_mountpoint: '/run/live/medium'
+
+use_eatmydata: False
+
+disk_layout_templates:
+  - name:
+      ~: Using LVM with EXT4 and a separate /home
+      ru_RU: Использование LVM с EXT4 и отдельным /home
+    description:
+      ~:  Use LVM subsystem with EXT4 file system and separate /home partition
+      ru_RU: Использовать подсистему LVM с файловой системой EXT4 и отдельным разделом /home
+    filename: default
+    gpt_support: True
+    is_default: True
+    recomended: True
+    reserve_space_for_update: True
+    minimum_size: 50 Gib
+
+  - name:
+      ~: Use EXT4
+      ru_RU: Использовать EXT4
+    description:
+      ~: Use EXT4 file system
+      ru_RU: Использовать файловую систему EXT4
+    filename: minimal
+    gpt_support: True
+    minimum_size: 18 Gib
+
+  - name:
+      ~: Protective conversion to LVM with EXT4 and separate /home
+      ru_RU: Защитное преобразование в LVM с EXT4 и отдельным /home
+    description:
+      ~: Encrypt data using a passphrase in the LVM subsystem with the EXT4 file system and a separate /home partition. 
+        Partitioning allows you to dynamically resize the volume and take snapshots
+      ru_RU: Зашифровать с помощью ключевой фразы данные в подсистеме LVM с файловой системой EXT4 и отдельным разделом /home. 
+        Разметка позволяет динамически менять размер тома и делать снимки
+    filename: protective_lvm_home
+    gpt_support: True
+    minimum_size: 50 Gib
+
+  - name:
+      ~: Protective conversion to EXT4
+      ru_RU: Защитное преобразование в EXT4
+    description:
+      ~: Encrypt data in the EXT4 file system using a passphrase
+      ru_RU: Зашифровать с помощью ключевой фразы данные в файловой системе EXT4
+    filename: protective
+    gpt_support: True
+    minimum_size: 18 Gib
+
+bios_compat_mode_supported: True
+
+limit_date:
+  max_date: 2105-12-31T23:59:59
+  min_date: 1970-01-01T00:00:00
+
+# Пример описания архивов:
+# archives:
+#  - name: Example archive (Имя архива)
+#    path: /example.tar.gz (Путь до архива. Поддерживаются только tar архивы сжатые gzip)
+#    size: 3569182720 (Опциональный параметр. Размер распакованных данных в байтах.
+#                      Должен быть получен командой zcat <archive> | wc -c.
+#                      Размер также может быть указан в файле <archive>.size,
+#                      находящемся в директории с архивом. Сформировать файл можно так:
+#                      zcat <archive>.tgz | wc -c > <archive>.tgz.size)
+#    selected: True (Опциональный параметр. Один архив может быть выбран по умолчанию.
+#                    Если ни один архив не выбран, то автоматически будет выбран первый архив)
+
+# Broken packages
+excluded_packages:
+  - libreoffice-gtk2 # conflicts with libreoffice
+
+security_features:
+  - id: custom-enable-composit
+    name:
+      ~: Enable composit manager
+      ru_RU: Включить композит менеджер
+    desc:
+      ~: Enable composit manager
+      ru_RU: Включить композит менеджер
+  - id: custom-install-bitrix
+    name:
+      ~: Install bitrix
+      ru_RU: Установить bitrix
+    desc:
+      ~: Install bitrix
+      ru_RU: Установить bitrix
+  - id: custom-install-spravki-bk
+    name:
+      ~: Install Spravki bk
+      ru_RU: Установить Справки БК
+    desc:
+      ~: Install Spravki bk
+      ru_RU: Установить Справки БК
+  - id: custom-install-spo-anketa
+    name:
+      ~: Install SPO Anketa
+      ru_RU: Установить СПО Анкета ГС (МС)
+    desc:
+      ~: Install SPO Anketa
+      ru_RU: Установить СПО Анкета ГС (МС)
+  - id: custom-enable-fstrim
+    name:
+      ~: Enable fstrim
+      ru_RU: Включить fstrim
+    desc:
+      ~: Enable fstrim
+      ru_RU: Включить fstrim
+  - id: custom-install-mount-smb
+    name:
+      ~: Mount smb share
+      ru_RU: Смонтировать общие каталоги через smb
+    desc:
+      ~: Mount smb share
+      ru_RU: Смонтировать общие каталоги через smb
+  - id: custom-install-mount-pam
+    name:
+      ~: Mount pam share
+      ru_RU: Смонтировать общие каталоги через pam
+    desc:
+      ~: Mount pam share
+      ru_RU: Смонтировать общие каталоги через pam
+  - id: custom-install-mount-autofs
+    name:
+      ~: Mount autofs share
+      ru_RU: Смонтировать общие каталоги через autofs
+    desc:
+      ~: Mount autofs share
+      ru_RU: Смонтировать общие каталоги через autofs
+  - id: custom-install-cryptopro
+    name:
+      ~: Install CryptoPro CSP
+      ru_RU: Установить CryptoPro CSP
+    desc:
+      ~: Install CryptoPro CSP
+      ru_RU: Установить CryptoPro CSP
+  - id: custom-install-gosplugin
+    name:
+      ~: Install gosplugin
+      ru_RU: Установить Госплагин
+    desc:
+      ~: Install gosplugin
+      ru_RU: Установить Госплагин
+  - id: custom-install-r7office
+    name:
+      ~: Install R7 office
+      ru_RU: Установить R7 office
+    desc:
+      ~: Install R7 office
+      ru_RU: Установить R7 office
+  - id: custom-install-assistant
+    name:
+      ~: Install Assistant
+      ru_RU: Установить Ассистент
+    desc:
+      ~: Install Assistant
+      ru_RU: Установить Ассистент
+  - id: custom-install-grandsmeta
+    name:
+      ~: Install grandsmeta
+      ru_RU: Установить ГРАНД-Смета
+    desc:
+      ~: Install grandsmeta
+      ru_RU: Установить ГРАНД-Смета
+  - id: custom-install-virtualbox
+    name:
+      ~: Install VirtualBox
+      ru_RU: Установить VirtualBox
+    desc:
+      ~: Install VirtualBox
+      ru_RU: Установить VirtualBox
+  - id: custom-repo-frozen-astra
+    name:
+      ~: Add frozen repository Astra
+      ru_RU: Добавить frozen репозиторий Astra
+    desc:
+      ~: Add frozen repository Astra
+      ru_RU: Добавить frozen репозиторий Astra
+  - id: custom-repo-local
+    name:
+      ~: Add local repository
+      ru_RU: Добавить локальный репозиторий
+    desc:
+      ~: Add local repository
+      ru_RU: Добавить локальный репозиторий
+  - id: custom-repo-local-astra
+    name:
+      ~: Add local repository Astra
+      ru_RU: Добавить локальный репозиторий Astra
+    desc:
+      ~: Add local repository Astra
+      ru_RU: Добавить локальный репозиторий Astra
+  - id: custom-update-chromiumgost
+    name:
+      ~: Update chromium-gost from repository github
+      ru_RU: Установка chromium-gost из репозитория github
+    desc:
+      ~: Update chromium-gost from repository github
+      ru_RU: Установка или обновление chromium-gost из репозитория github
+  - id: astra-mic-control
+    name:
+      ~: Mandatory integrity control
+      ru_RU: Мандатный контроль целостности
+    desc:
+      ~: Enables mandatory integrity control
+      ru_RU: Включает механизм мандатного контроля целостности
+  - id: astra-mac-control
+    name:
+      ~: Mandatory access control
+      ru_RU: Мандатное управление доступом
+    desc:
+      ~: Enables mandatory access control
+      ru_RU: Включает механизм мандатного разграничения доступа
+  - id: astra-digsig-control
+    name:
+      ~: Enable ELF signature check
+      ru_RU: Замкнутая программная среда
+    desc:
+      ~: Enables DIGSIG mode to ensure that executable files that are loaded are not modified and authentic
+      ru_RU: Включает режим замкнутой программной среды, обеспечивающий проверку неизменности и подлинности загружаемых исполняемых файлов
+  - id: astra-secdel-swapwiper
+    name:
+      ~: Enable freeing regions cleanup on EXT-partitions
+      ru_RU: Очистка освобождаемой внешней памяти
+    desc:
+      ~: Enables erasing of paging partitions and wiping freed areas on disks
+      ru_RU: Включает затирание разделов страничного обмена и затирание освобождаемых областей на дисках
+  - id: astra-nobootmenu-control
+    name:
+      ~: Disable bootloader menu
+      ru_RU: Запрет вывода меню загрузчика
+    desc:
+      ~: Disables the output of the Grub bootloader menu
+      ru_RU: Отключает вывод меню загрузчика Grub
+  - id: astra-ptrace-lock
+    name:
+      ~: Disable ptrace capability
+      ru_RU: Запрет трассировки ptrace
+    selected: True
+    desc:
+      ~: Prevents tracing and debugging of program code execution
+      ru_RU: Запрещает возможность трассировки и отладки выполнения программного кода
+  - id: astra-sudo-control
+    name:
+      ~: Enable sudo password
+      ru_RU: Запрос пароля для команды sudo
+    selected: True
+    desc:
+      ~: Enables the need to enter a password when executing the sudo command
+      ru_RU: Включает необходимость ввода пароля при выполнении команды sudo
+  - id: astra-nochmodx-lock
+    name:
+      ~: Disable non-execution bit setup
+      ru_RU: Запрет установки бита исполнения
+    desc:
+      ~: Prevents unauthorized user creation of shell scripts
+      ru_RU: Предотвращает несанкционированное создание пользователем сценариев для командной оболочки
+  - id: astra-interpreters-lock
+    name:
+      ~: Enable interpreters lock
+      ru_RU: Запрет исполнения скриптов пользователя
+    desc:
+      ~: Blocks the user's interactive use of interpreters
+      ru_RU: Блокирует возможность интерактивного использования пользователем интерпретаторов
+  - id: astra-macros-lock
+    name:
+      ~: Enable macros lock
+      ru_RU: Запрет исполнения макросов пользователя
+    desc:
+      ~: Blocks the ability to execute macros in standard applications
+      ru_RU: Блокирует возможность исполнения макросов в стандартных приложениях
+  - id: astra-console-lock
+    name:
+      ~: Enable console lock
+      ru_RU: Запрет консоли
+    desc:
+      ~: Prevents the user from launching the console, allows working only in the graphical shell
+      ru_RU: Запрещает запуск консоли пользователем, разрешает работать только в графической оболочке
+  - id: astra-hardened-control
+    name:
+      ~: Use Hardened kernel by default
+      ru_RU: Использование ядра Hardened по умолчанию
+    desc:
+      ~: Enables use of the Hardened kernel
+      ru_RU: Включает использование ядра Hardened
+    tasks:
+      - Hardened
+  - id: astra-ulimits-control
+    name:
+      ~: Enable system limits
+      ru_RU: Системные ограничения ulimits
+    desc:
+      ~: Enables system limits (preset quotas)
+      ru_RU: Включает системные ограничения (заданные квоты)
+  - id: astra-noautonet-control
+    name:
+      ~: Disable automatic network configuration
+      ru_RU: Запрет автонастройки сети
+    desc:
+      ~: Disables automatic network configuration during OS installation
+      ru_RU: Отключает автоматическую настройку сети в процессе установки ОС
+  - id: astra-installer-localtime-control
+    name:
+      ~: System clock in local time
+      ru_RU: Местное время для системных часов
+    desc:
+      ~: Sets the system clock to local time. Recommended to enable when Windows OS is installed on the same PC
+      ru_RU: Устанавливает системные часы на местное время. Рекомендуется включить при совместной работе на компьютере с ОС Windows
+  - id: custom-install-kvm
+    name:
+      ~: Install KVM
+      ru_RU: Установить KVM
+    desc:
+      ~: Install KVM
+      ru_RU: Установить KVM
+  - id: custom-install-kvm-guest
+    name:
+      ~: Install kvm guest components
+      ru_RU: Установить гостевые компоненты KVM
+    desc:
+      ~: Install kvm guest components
+      ru_RU: Установить гостевые компоненты KVM
+  - id: custom-change-remote-con-settings
+    name:
+      ~: Changing remote connection settings
+      ru_RU: Настройка удаленных подключений
+    desc:
+      ~: Changing remote connection settings
+      ru_RU: Настройка удаленных подключений
+  - id: custom-install-ad-sssd
+    name:
+      ~: Install fly-admin-ad-sssd
+      ru_RU: Установить fly-admin-ad-sssd
+    desc:
+      ~: Install fly-admin-ad-sssd
+      ru_RU: Установить fly-admin-ad-sssd
+  - id: custom-exec-latest-cmd
+    name:
+      ~: Run script end of the installation
+      ru_RU: Выполнить скрипт в конце установки
+    desc:
+      ~: Run script end of the installation
+      ru_RU: Выполнить скрипт в конце установки
+  - id: custom-transfer-system-to-btrfs-subvolume
+    name:
+      ~: System btrfs subvolume
+      ru_RU: Перенос системы на btrfs subvolume
+    desc:
+      ~: Transfer system to btrfs subvolume
+      ru_RU: Перенос системы на btrfs subvolume
+
+modes:
+  - id: 0
+    name: 
+      ~: Base
+      ru_RU: Базовый уровень защищенности («Орел»)
+    short_name:
+      ~: Base
+      ru_RU: Базовый («Орел»)
+    desc: base(orel)
+    full_desc:
+      ~: To work with publicly available information, including to protect information of 3-4 security levels
+      ru_RU: Для работы с общедоступной информацией, в том числе для защиты информации 3-4 уровня защищенности
+    features:
+      - id: custom-exec-latest-cmd
+        selected: True
+        enabled: True
+        visible: False
+      - id: custom-change-remote-con-settings
+        selected: True
+        enabled: True
+      - id: custom-repo-frozen-astra
+        selected: True
+        enabled: True
+      - id: custom-repo-local
+        selected: True
+        enabled: True
+      - id: custom-repo-local-astra
+        selected: True
+        enabled: True
+      - id: astra-mic-control
+        selected: False
+        enabled: False
+        visible: False
+      - id: astra-mac-control
+        selected: False
+        enabled: False
+        visible: False
+      - id: astra-digsig-control
+        selected: False
+        enabled: False
+        visible: False
+      - id: astra-secdel-swapwiper
+        selected: False
+        enabled: False
+        visible: False
+  - id: 1
+    name:
+      ~: Advanced
+      ru_RU: Усиленный уровень защищенности («Воронеж»)
+    short_name:
+      ~: Advanced
+      ru_RU: Усиленный («Воронеж»)
+    desc: advanced(voronezh)
+    full_desc:
+      ~: For processing and protecting restricted access information of any level of security, except state secrets
+      ru_RU: Для обработки и защиты информации ограниченного доступа любого уровня защищенности, кроме государственной тайны
+    features:
+      - id: custom-exec-latest-cmd
+        selected: True
+        enabled: True
+        visible: False
+      - id: custom-change-remote-con-settings
+        selected: True
+        enabled: True
+      - id: custom-repo-frozen-astra
+        selected: True
+        enabled: True
+      - id: custom-repo-local
+        selected: True
+        enabled: True
+      - id: custom-repo-local-astra
+        selected: True
+        enabled: True
+      - id: astra-mic-control
+        selected: True
+        enabled: True
+      - id: astra-mac-control
+        selected: False
+        enabled: False
+        visible: False
+      - id: astra-digsig-control
+        selected: False
+        enabled: True
+      - id: astra-secdel-swapwiper
+        selected: False
+        enabled: True
+  - id: 2
+    name:
+      ~: Maximum
+      ru_RU: Максимальный уровень защищенности («Смоленск»)
+    short_name:
+      ~: Maximum
+      ru_RU: Максимальный («Смоленск»)
+    desc: maximum(smolensk)
+    full_desc:
+      ~: To protect information of any access category, including state secrets of any degree of secrecy
+      ru_RU: Для защиты информации любой категории доступа, включая государственную тайну любой степени секретности
+    selected: True
+    features:
+      - id: custom-exec-latest-cmd
+        selected: True
+        enabled: True
+        visible: False
+      - id: custom-change-remote-con-settings
+        selected: True
+        enabled: True
+      - id: custom-repo-frozen-astra
+        selected: True
+        enabled: True
+      - id: custom-repo-local
+        selected: True
+        enabled: True
+      - id: custom-repo-local-astra
+        selected: True
+        enabled: True
+      - id: astra-mic-control
+        selected: True
+        enabled: True
+      - id: astra-mac-control
+        selected: True
+        enabled: True
+      - id: astra-digsig-control
+        selected: False
+        enabled: True
+      - id: astra-secdel-swapwiper
+        selected: False
+        enabled: True
+
+kernel:
+  preferred_version: 6.1
+  kernel-choise-unavailable:
+    desc: Kernel choise unavailable
+    features:
+      astra-hardened-control:
+        visible: True
+      Hardened:
+        visible: True
+  kernel-choise-available:
+    desc: Kernel choise available
+    features:
+      aliases:
+        linux-6.1-generic:
+          ~: (Recommended)
+          ru_RU: (Рекомендуется)
+      astra-hardened-control:
+        visible: False
+        enabled: False
+        selected: False
+      Hardened:
+        visible: False
+        enabled: False
+        selected: False
+  kernel_ram_requirements:
+    linux-5.10: 2147483648 # bytes
+
+reboot_after_install: True

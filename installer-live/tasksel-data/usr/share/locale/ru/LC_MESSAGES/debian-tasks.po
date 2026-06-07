@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: tasksel_tasks_po_ru\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2008-01-14 20:42+0300\n"
+"Last-Translator: Yuri Kozlov <kozlov.y@gmail.com>\n"
+"Language-Team: Russian <debian-l10n-russian@lists.debian.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.11.4\n"
+"Plural-Forms:  nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid " Internet suite"
+msgstr "Средства работы в сети Интернет"
+
+msgid " Office suite"
+msgstr "Офисные приложения"
+
+msgid " SSH server"
+msgstr "Средства удаленного подключения SSH"
+
+msgid "Base packages"
+msgstr "Консольные утилиты"
+
+msgid "Base packages, such as mc"
+msgstr "Базовые средства, такие как mc"
+
+msgid "Chromium-gost Browser"
+msgstr "Браузер Chromium-gost"
+
+msgid "Double Commander — file manager"
+msgstr "Double Commander — файловый менеджер"
+
+msgid "Draw.io — diagram and chart creation"
+msgstr "Draw.io — создание диаграмм и схем"
+
+msgid "Firefox Browser"
+msgstr "Браузер Firefox"
+
+msgid "Flameshot — screenshot software"
+msgstr "Flameshot — многофункциональный снимок экрана"
+
+msgid "Fly desktop"
+msgstr "Графический интерфейс Fly"
+
+msgid "Fly desktop packages, such as flycore"
+msgstr "Пакеты графического интерфейса Fly, такие как flycore"
+
+msgid "Games"
+msgstr "Игры"
+
+msgid "Git GUI"
+msgstr "Git GUI — графический интерфейс для git"
+
+msgid "Graphics tools"
+msgstr "Средства работы с графикой"
+
+msgid "Hardinfo2 — system info"
+msgstr "Hardinfo2 — информация о системе"
+
+msgid "Internet suite"
+msgstr "Средства работы в сети Интернет"
+
+msgid "Multimedia"
+msgstr "Средства мультимедиа"
+
+msgid "MyOffice — document editor"
+msgstr "МойОфис — редактор документов"
+
+msgid "Office suite"
+msgstr "Офисные приложения"
+
+msgid "Remmina — client network connection"
+msgstr "Remmina — клиент удалённого подключения"
+
+msgid "SSH server"
+msgstr "Средства удаленного подключения SSH"
+
+msgid "Ufw firewall"
+msgstr "Средства фильтрации сетевых пакетов ufw"
+
+msgid "Virtualization tools"
+msgstr "Средства Виртуализации"
+
+msgid "X11vnc — remote access server"
+msgstr "X11vnc — сервер удаленного доступа"
+
+msgid "Xrdp — remote access server"
+msgstr "Xrdp — сервер удаленного доступа"
+
+msgid "Yandex Browser"
+msgstr "Браузер Яндекс"
+
+msgid "Zenmap — GUI network scanning"
+msgstr "Zenmap — GUI сканирование сети"

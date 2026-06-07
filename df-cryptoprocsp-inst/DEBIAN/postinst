@@ -1,0 +1,45 @@
+#!/bin/bash
+
+mkdir -p "/opt/install-files-programm/"
+! [[ -f "/opt/install-files-programm/postinstos.sh"  ]] && echo -e '#!/bin/bash
+
+echo "Запущен постинсталляционный скрипт"
+
+#Установка дополнительных пакетов
+sh "/opt/install-files-programm/install-extra.sh"
+
+#Удаление временных пакетов
+sh "/opt/install-files-programm/delpkg.sh"
+
+' > "/opt/install-files-programm/postinstos.sh"
+
+! [[ -f "/opt/install-files-programm/install-extra.sh"  ]] && echo -e '#!/bin/bash
+
+echo "Установка дополнительного ПО"
+
+' > "/opt/install-files-programm/install-extra.sh"
+
+! [[ -f "/opt/install-files-programm/delpkg.sh"  ]] && echo -e '#!/bin/bash
+
+echo "Удаление временных пакетов"
+
+' > "/opt/install-files-programm/delpkg.sh"
+
+chmod 755 "/opt/install-files-programm/postinstos.sh"
+chmod 755 "/opt/install-files-programm/install-extra.sh"
+chmod 755 "/opt/install-files-programm/delpkg.sh"
+
+#Приоритетным способом установки CRyptoPro является установка через его собственный install.sh
+if [[ -f "/opt/install-files-programm/install-extra.sh" ]]; then
+  sed -i -e '$a /opt/install-files-programm/cryptopro_linux-amd64_install/install.sh --yes kc1 cprocsp-cptools-gtk-64* cprocsp-curl-64* cprocsp-rdr-cloud-64* cprocsp-rdr-cpfkc-64* cprocsp-rdr-cryptoki-64* cprocsp-rdr-edoc-64* cprocsp-rdr-emv-64* cprocsp-rdr-gui-gtk-64* cprocsp-rdr-infocrypt-64* cprocsp-rdr-inpaspot-64* cprocsp-rdr-jacarta-64* cprocsp-rdr-kst-64* cprocsp-rdr-mskey-64* cprocsp-rdr-novacard-64* cprocsp-rdr-pcsc-64* cprocsp-rdr-rosan-64* cprocsp-rdr-rutoken-64* cprocsp-stunnel-64* lsb-cprocsp-base* lsb-cprocsp-ca-certs* lsb-cprocsp-capilite-64* lsb-cprocsp-import-ca-certs* lsb-cprocsp-kc1-64* lsb-cprocsp-pkcs11-64* lsb-cprocsp-rdr-64* cprocsp-pki-cades-64* cprocsp-pki-plugin-64*' "/opt/install-files-programm/install-extra.sh"
+fi
+
+#Альтернативный вариант с установкой пакетов из репозитория (в данном случае каталог opt в этом пакете не нужен и его можно удалить)
+# if [[ -f "/opt/install-files-programm/install-extra.sh" ]]; then
+#   sed -i -e '$a apt -y install список-пакетов' "/opt/install-files-programm/install-extra.sh"
+# fi
+
+#Внесение строки удаления текущего пакета в файл delpkg.sh
+if [[ -f "/opt/install-files-programm/delpkg.sh" ]]; then
+  sed -i -e '$a apt -f -y purge df-cryptoprocsp-inst' "/opt/install-files-programm/delpkg.sh"
+fi

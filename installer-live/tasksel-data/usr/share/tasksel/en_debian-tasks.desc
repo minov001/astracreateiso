@@ -1,0 +1,516 @@
+Task: Base
+Section: user
+Relevance: 5
+Description: Base packages
+ Base packages, such as mc
+Packages: list
+ acpid
+ anacron
+ acpi
+ bind9-host
+ pcmciautils
+ wireless-tools
+ wpasupplicant
+ powertop
+ manpages-ru
+ mueller7-dict
+ hunspell-ru
+ aspell-ru
+ aspell-en
+ apt
+ apt-transport-https
+ apt-utils
+ atftp
+ dvd+rw-tools
+ expect
+ fakeroot
+ logcheck
+ lsof
+ mc
+ snmp
+ unzip
+ unrar
+ gutenprint-locales
+ libgutenprint9
+ libijs-0.35
+ openprinting-ppds
+ dosfstools
+ openssh-client
+ sudo
+ less
+ ntfs-3g
+ rsh-client
+ vim
+ p7zip-full
+ p7zip-rar
+ libparsec-aud3
+ libparsec-base3
+ libparsec-cap3
+ libparsec-mac3
+ parsec-aud
+ parsec-base
+ parsec-cap
+ parsec-mac
+ parsec-tools
+ systemd-timesyncd
+ gostsum
+ afick
+ bsign
+ parsec-cups
+ linux-firmware
+ util-linux-locales
+ bash-completion
+ quota
+ parsec-kiosk2
+ astra-update
+ sosreport
+ exfat-utils
+ ncurses-term
+ eject
+ iw
+ usbutils
+ wget
+ tuned
+Test-new-install: install install
+
+Task: Fly
+Section: user
+Relevance: 12
+Description: Fly desktop
+ Fly desktop packages, such as flycore
+Packages: list
+ alsa-utils
+ anacron
+ cups
+ cups-client
+ cups-pk-helper
+ dbus-x11
+ desktop-base
+ eject
+ fontconfig
+ fontconfig-config
+ menu
+ python3-reportlab
+ synaptic
+ xorg-all-main
+ fly-all-main
+ fly-all-optional
+ avahi-daemon
+ phonon-backend-gstreamer
+ phonon4qt5-backend-gstreamer
+ hplip
+ hplip-gui
+ hpijs-ppds
+ printer-driver-hpcups
+ printer-driver-hpijs
+ printer-driver-postscript-hp
+ fly-admin-int-check
+ fly-admin-marker
+ libmtp-runtime
+ qtvirtualkeyboard-plugin
+ network-manager-gnome
+ network-manager-openvpn-gnome
+ acpi-support
+ astra-extra
+ plymouth
+ plymouth-x11
+ plymouth-astra-theme
+ pulseaudio
+ fly-admin-kiosk
+ breeze-gtk-theme
+ fly-astra-update
+ ksystemlog
+ system-config-audit
+ exfat-utils
+ fly-bat-applet
+ krb5-auth-dialog
+ fly-admin-samba
+ fly-admin-center
+ fly-notifications
+ fly-passwd
+ fly-find-qicon
+ fly-ocr
+ fly-ocr-tesseract-plugin
+ fly-fm-previewer
+ fly-admin-security-monitor
+ seahorse
+ pinentry-qt
+ naps2
+ zenity
+ pantum-r
+ blivet-gui
+ fly-admin-sourcelist
+ fly-scan
+ blueman
+ pulseaudio-module-bluetooth
+ dconf-editor
+ avahi-utils
+ system-config-printer
+ system-config-printer-udev
+ gstreamer1.0-libav
+ gstreamer1.0-plugins-bad
+ gstreamer1.0-plugins-base
+ gstreamer1.0-plugins-good
+ gstreamer1.0-tools
+ libgstreamer1.0-0
+Test-new-install: mark mark
+
+Task: Fly-admin-postgres
+Section: user
+Relevance: 4
+Description: Fly-admin-postgres
+  Fly-admin-postgres
+Enhances: Fly, Database
+Packages: dev
+Test-new-install: install install
+
+Task: FlyDrivers
+Section: user
+Description: Tuning video drivers
+   Tuning video drivers
+Enhances: Fly
+Packages: drivers
+Test-new-install: install install
+
+Task: Fly-enhance
+Section: user
+Relevance: 4
+Description: Fly-enhance
+  Fly-enhance
+Enhances: Fly
+Packages: list
+  dvd+rw-tools
+  growisofs
+Test-new-install: install install
+
+Task: Fly-all-network
+Section: user
+Relevance: 4
+Description: Fly-all-network
+  Fly-all-network
+Enhances: Fly, Network
+Packages: dev
+  fly-all-network
+Test-new-install: install install
+
+Task: Fly-ssh
+Section: user
+Relevance: 2
+Description: SSH server
+  SSH server
+Packages: list
+  openssh-server
+  sshpass
+Test-new-install: mark mark
+
+Task: FlyWirelessNetworking
+Section: user
+Description: Wireless networking packages
+ Wireless networking packages
+Enhances: Fly
+Packages: list
+ wpasupplicant
+ wireless-tools
+ linux-firmware
+Test-new-install: install install
+
+Task: Graphics
+Section: user
+Relevance: 9
+Description: Graphics tools
+ Graphics tools
+Packages: list
+  gimp
+  gimp-astra
+  inkscape
+  imagemagick
+Test-new-install: mark mark
+
+Task: GUfw
+Section: user
+Relevance: 4
+Description: Gui ufw
+ Gui ufw
+Enhances: Fly, Ufw
+Packages: pkgs_conflicts
+  gufw
+Test-new-install: install install
+
+Task: hidden
+Section: user
+Description: Hidden task
+  Hidden task
+Packages: list
+  astra-extra
+  parsec
+  parsec-tests
+  linux-astra-modules-common
+  astra-safepolicy
+  astra-scripts
+  lsb-release
+  acl
+  perl-modules-5.36
+  dbus
+  astra-int-check
+  console-setup
+  whiptail
+  friendly-recovery
+  ntfs-3g
+  sudo
+  kernel-profiles-manager
+  astra-subscription
+  nmap
+  ldmtool
+  ffmpeg
+  shfmt
+  bzip2
+  hwinfo
+  inxi
+  tree
+  lm-sensors
+  dnsutils
+  libunrar5
+  libunrar-dev
+  exfat-fuse
+  gvfs
+  gvfs-backends
+  gvfs-fuse
+  libnss-mdns
+  rename
+  aft-mtp-mount
+  unattended-upgrades
+  rsync
+  libdbusmenu-glib4
+  libdbusmenu-gtk4
+  tesseract-ocr
+  tesseract-ocr-eng
+  tesseract-ocr-rus
+  libkf5config-bin
+  libdav1d6
+  libheif-plugin-dav1d
+  libheif-plugin-libde265
+  libheif1
+  zip
+  7zip
+  astra-update-modern
+  fatrace
+  iotop-c
+  apt-transport-https
+  ca-certificates
+  ca-certificates-local
+  ssl-cert
+  whiptail
+  dialog
+  perl
+  mc
+  mc-data
+  util-linux
+  apt-file
+  libglib2.0-bin
+  dos2unix
+  speech-dispatcher
+  libnss3-tools
+  e2fsprogs
+  smartmontools
+  rhash
+  dmeventd
+  symlinks
+  aha
+  mesa-vulkan-drivers
+  mesa-utils
+  vulkan-tools
+  libfile-mimeinfo-perl
+  mokutil
+  pulseaudio-module-xrdp
+  exfatprogs
+  whois
+  tmux
+  xxd
+  python-is-python3
+  moreutils
+  iotop-c
+Test-new-install: install install
+
+Task: Multimedia
+Section: user
+Relevance: 8
+Description: Multimedia
+ Multimedia
+Packages: list
+ vlc
+ vlc-astra
+ vlc-data
+ vlc-plugin-jack
+ libxvidcore4
+ lame
+ libdca0
+ gstreamer1.0-alsa
+ gstreamer1.0-plugins-base
+ libgstreamer-plugins-base1.0-0
+ gstreamer1.0-tools
+ libgstreamer1.0-0
+Test-new-install: mark mark
+
+Task: Office
+Section: user
+Relevance: 10
+Description: Office suite
+  Office suite
+Packages: list
+  libreoffice
+  libreoffice-l10n-ru
+  libreoffice-help-ru
+  libreoffice-astra
+  libreoffice-qt5
+  libreoffice-plasma
+  libreoffice-kf5
+  dictionaries-common
+  goldendict
+  fly-fm-searchfilters
+  zip
+Test-new-install: mark mark
+
+Task: Ufw
+Section: user
+Relevance: 4
+Description: Ufw firewall
+ Ufw firewall
+Packages: pkgs_conflicts
+  ufw
+Test-new-install: mark mark
+
+Task: Remoteconn-xrdp
+Section: user
+Relevance: 11
+Description: Xrdp — remote access server
+  Xrdp — remote access server
+Packages: list
+  xrdp
+  xorgxrdp
+Test-new-install: mark mark
+
+Task: Remoteconn-X11vnc
+Section: user
+Relevance: 11
+Description: X11vnc — remote access server
+  X11vnc — remote access server
+Packages: list
+  x11vnc
+Test-new-install: mark mark
+
+Task: firefox-browser
+Section: user
+Relevance: 11
+Description: Firefox Browser
+  Firefox Browser
+Packages: list
+  firefox
+  firefox-l10n-ru
+Test-new-install: mark mark
+
+Task: chrome-gost-browser
+Section: user
+Relevance: 11
+Description: Chromium-gost Browser
+  Chromium-gost Browser
+Packages: list
+  chromium-gost-stable
+Test-new-install: mark mark
+
+Task: ya-browser
+Section: user
+Relevance: 11
+Description: Yandex Browser
+  Yandex Browser
+Packages: list
+  yandex-browser-stable
+Test-new-install: show show
+
+Task: myoffice
+Section: user
+Relevance: 10
+Description: MyOffice — document editor
+  MyOffice — document editor
+Packages: list
+  myoffice-documents-desktop
+  presentation-editor
+Test-new-install: mark mark
+
+Task: Zenmapinst
+Section: user
+Relevance: 1
+Description: Zenmap — GUI network scanning
+  Zenmap — GUI network scanning
+Packages: list
+  zenmap
+Test-new-install: show show
+
+Task: Remminainst
+Section: user
+Relevance: 30
+Description: Remmina — client network connection
+  Remmina — client network connection
+Packages: list
+  remmina
+  remmina-plugin-exec
+  remmina-plugin-kiosk
+  remmina-plugin-kwallet
+  remmina-plugin-rdp
+  remmina-plugin-secret
+  remmina-plugin-spice
+  remmina-plugin-vnc
+  remmina-plugin-www
+  remmina-plugin-xdmcp
+Test-new-install: mark mark
+
+Task: flameshots
+Section: user
+Relevance: 1
+Description: Flameshot — screenshot software
+  Flameshot — screenshot software
+Packages: list
+  flameshot
+Test-new-install: mark mark
+
+Task: Doublecmdinst
+Section: user
+Relevance: 26
+Description: Double Commander — file manager
+  Double Commander — file manager
+Packages: list
+  doublecmd-qt
+Test-new-install: mark mark
+
+Task: Drawioinst
+Section: user
+Relevance: 27
+Description: Draw.io — diagram and chart creation
+  Draw.io — diagram and chart creation
+Packages: list
+  draw.io
+Test-new-install: show show
+
+Task: hardinfoinst
+Section: user
+Relevance: 27
+Description: Hardinfo2 — system info
+  Hardinfo2 — system info
+Packages: list
+  hardinfo2
+  dmidecode
+  fwupd
+  mesa-utils
+  sysbench
+  udisks2
+  x11-xserver-utils
+  xdg-utils
+Test-new-install: mark mark
+
+Task: gitgui
+Section: user
+Relevance: 1
+Description: Git GUI
+  Git GUI
+Packages: list
+  git-gui
+Test-new-install: mark mark

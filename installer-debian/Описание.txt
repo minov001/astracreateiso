@@ -1,0 +1,16 @@
+Если необходимо выполнить команды/установить доп. ПО в конце установки, то необходимо добавить строки ниже в preseed.cfg в initrd. Распаковываете initrd через скрипт, вносите изменения и запаковываете обратно.
+
+d-i cdrom-detect/eject boolean false
+
+d-i preseed/late_command string \
+[[ "$(ls -1 /target/media/cdrom | wc -l)" -eq 0 ]] && mount --bind -v /cdrom /target/media/cdrom && export mb_cd="1"; \
+in-target /bin/bash -c /opt/install-files-programm/postinstos.sh; \
+[[ $mb_cd -eq 1 ]] && umount /target/media/cdrom
+
+
+При необходимости вы можете выполнить команды напрямую из late_command, но использование файла удобнее и позволяет сделать опциональное выполнение необходимых вещей через собранный определенным образом пакет (смотрите пример df-cryptoprocsp-inst).
+
+В примере содержимого tasksel-data присутствует:
+1.Каталог с открытым ключом репозитория
+2.Каталог /opt/install-files-programm для примера
+3.Пример файла debian-tasks.desc с двумя добавленными секциями

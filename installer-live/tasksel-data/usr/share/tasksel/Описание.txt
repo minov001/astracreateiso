@@ -1,0 +1,40 @@
+original_debian-tasks.desc - пример оригинального файла без изменений
+en_debian-tasks.desc - пример файла с английскими названиями категорий. В данном случае локализация на русский делается через пересборку файла локализации debian-tasks.mo в распакованном пакете ".../usr/share/locale/ru/LC_MESSAGES/debian-tasks.mo"
+ru_debian-tasks.desc - пример файла с русскими названиями категорий. В данном случае файл локализации редактировать не нужно.
+
+Оригинальный файл debian-tasks.desc взят из astra linux 1.8.5.46
+
+Внесенные изменения:
+Удалены категории: Games, Internet (разбита на отдельные категории), Fly-virtualization и Virtualization (Опциональная установка виртуализации перенесена в скрипт с доп.настройками для финала установки)
+
+Из категории Graphics удалены: blender
+
+В раздел Graphics добавлено: imagemagick
+
+Из категории Internet удалены: Chromium и psi-plus
+
+Из категории Office удалены: libreoffice-gtk2
+
+Добавлено в категорию Office: libreoffice-qt5, libreoffice-plasma, libreoffice-kf5
+
+Добавлено в категорию hidden для автоустановки: nmap, ldmtool, ffmpeg, shfmt, bzip2, hwinfo, inxi, tree, lm-sensors, dnsutils, libunrar5, libunrar-dev, exfat-fuse, gvfs, gvfs-backends, gvfs-fuse, libnss-mdns, rename, aft-mtp-mount, unattended-upgrades, rsync, libdbusmenu-glib4, libdbusmenu-gtk4, tesseract-ocr, tesseract-ocr-eng, tesseract-ocr-rus, libkf5config-bin, libdav1d6, libheif-plugin-dav1d, libheif-plugin-libde265, libheif1, zip, 7zip, astra-update-modern fatrace iotop-c, apt-transport-https, ca-certificates, ca-certificates-local, ssl-cert, whiptail, dialog, perl, mc, mc-data, util-linux, apt-file, libglib2.0-bin, dconf-editor, dos2unix, speech-dispatcher, libnss3-tools, e2fsprogs, smartmontools, rhash, dmeventd, symlinks, aha, mesa-vulkan-drivers, mesa-utils, vulkan-tools, libfile-mimeinfo-perl, mokutil, pulseaudio-module-xrdp, exfatprogs, whois, tmux, xxd, python-is-python3, moreutils, iotop-c
+
+fatrace и vulkan-tools берутся Debian 12.
+
+Категория Base изменена c mark (выбрана) на install (устанавливается)
+
+Добавлено в категорию Fly: krb5-auth-dialog, fly-admin-samba, fly-admin-center, fly-notifications, fly-passwd, fly-find-qicon, fly-ocr, fly-ocr-tesseract-plugin, fly-fm-previewer, fly-admin-security-monitor, seahorse, pinentry-qt, naps2, zenity, pantum-r, blivet-gui, fly-admin-sourcelist, fly-scan, blueman, pulseaudio-module-bluetooth, dconf-editor, avahi-utils, system-config-printer, system-config-printer-udev, gstreamer1.0-libav, gstreamer1.0-plugins-bad, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-tools, libgstreamer1.0-0
+
+Добавлено в категорию Fly-ssh: sshpass
+
+Категория Fly-ssh изменена с show на mark
+
+Добавлены категории: Remoteconn-xrdp, Remoteconn-X11vnc, firefox-browser, chrome-gost-browser, ya-browser, Zenmapinst, Remminainst, flameshots, Doublecmdinst, Drawioinst, myoffice, hardinfoinst, gitgui
+
+-------------------------------------------------
+Не все пакеты указанные в debian-tasks.desc и скритах из архива after-install.tar.gz выполняющихся в финале присутствуют в репозитории астры.
+_________________________________________________
+
+Многие (не все) пакеты используемые в debian-tasks.desc и скриптах в финале установки можно скачать из репозиториев astra linux 1.8 командой (пакеты будут скачаны без установки и расположены в каталоге /var/cache/apt/archives):
+
+apt -d install 7zip aft-mtp-mount binutils bzip2 dmidecode dnsutils exfat-fuse ffmpeg firewall-config flameshot fly-admin-center fly-admin-security-monitor fly-fm-previewer fly-notifications fly-ocr fly-ocr-tesseract-plugin fly-passwd fwupd gcc git-gui gstreamer1.0-libav gstreamer1.0-plugins-bad gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-tools gvfs-backends gvfs-fuse hwinfo inxi iperf3 ldmtool libdbusmenu-glib4 libdbusmenu-gtk4 libgdiplus libgdk-pixbuf2.0-0 libgdk-pixbuf-xlib-2.0-0 libgstreamer1.0-0 libkf5config-bin libnss-mdns libsdl-ttf2.0-0 libu2f-udev libunrar5 libunrar-dev lm-sensors make mesa-utils qemu-guest-agent remmina remmina-plugin-exec remmina-plugin-kiosk remmina-plugin-kwallet remmina-plugin-rdp remmina-plugin-secret remmina-plugin-spice remmina-plugin-vnc remmina-plugin-www remmina-plugin-xdmcp rename rsync seahorse spice-vdagent sshpass sysbench tesseract-ocr tesseract-ocr-eng tesseract-ocr-rus tree udisks2 unattended-upgrades x11vnc x11-xserver-utils xdg-utils xorgxrdp xrdp xxd zenity zenmap zip iotop-c conky-all imagemagick blueman apt-transport-https ca-certificates ca-certificates-local ssl-cert whiptail dialog perl mc mc-data util-linux apt-file libglib2.0-bin dconf-editor bash-completion dos2unix speech-dispatcher libnss3-tools e2fsprogs smartmontools rhash dmeventd symlinks aha mesa-vulkan-drivers mesa-utils libfile-mimeinfo-perl fly-admin-sourcelist mokutil pulseaudio-module-xrdp libkf5config-bin systemd-timesyncd aft-mtp-mount exfatprogs whois astra-subscription-desktop printer-driver-cups-pdf tmux krb5-auth-dialog fly-find-qicon python-is-python3 moreutils iotop-c
