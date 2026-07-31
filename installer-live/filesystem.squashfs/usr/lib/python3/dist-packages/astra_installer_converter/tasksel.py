@@ -51,15 +51,13 @@ def first(value: str, line: str, lineno: int) -> Directive:
 
 def include(value: str, line: str, lineno: int) -> Directive:
     import csv
+
     dialect = csv.Sniffer().sniff(value)
     delimiter = str(dialect.delimiter)
     if delimiter == ' ':
         return Directive({'packages': value}, line, ConversionType.OneToOne, lineno)
     packages = [val.strip() for val in value.split(delimiter) if val]
-    return Directive({'packages': " ".join(packages)}, line, ConversionType.OneToOne, lineno)
+    return Directive({'packages': ' '.join(packages)}, line, ConversionType.OneToOne, lineno)
 
 
-tasksel_map = {
-    'first': first,
-    'include': include,
-}
+tasksel_map = {'first': first, 'include': include}

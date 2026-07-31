@@ -649,3 +649,26 @@ kernel:
     linux-5.10: 2147483648 # bytes
 
 reboot_after_install: True
+
+rescue_mode_info:
+  name:
+    ~: "Rescue tool"
+    ru_RU: "Средство восстановления"
+  desc:
+    ~: "Allows you to restore the system in case of a breakdown"
+    ru_RU: "Позволяет восстановить работу системы при поломке"
+  components:
+    - id: recommended
+      name:
+        ~: "Advanced recovery (recommended)"
+        ru_RU: "Расширенное восстановление (рекомендуется)"
+      desc:
+        ~: "Launching a specialized Astra Linux utility with advanced features: snapshot management, log viewing, auto-checks"
+        ru_RU: "Запуск специализированной утилиты Astra Linux с расширенными возможностями: управление снимками, просмотр логов, автопроверки"
+    - id: minimal
+      name:
+        ~: "Standard recovery"
+        ru_RU: "Стандартное восстановление"
+      desc:
+        ~: "Basic utilities for OS diagnostics. For systems with limited resources"
+        ru_RU: "Базовые утилиты для диагностики ОС. Для систем с ограниченными ресурсами"

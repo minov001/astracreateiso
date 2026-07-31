@@ -1,7 +1,7 @@
 import subprocess
 from typing import List, Set, Optional
 
-from astra_installer.settings.component import Component, ComponentId
+from astra_installer.settings.component import Component, ComponentId, ComponentType
 
 
 class Task(Component):
@@ -37,16 +37,25 @@ class Task(Component):
         'gitgui': 'Git GUI',
     }
 
-    def __init__(self, ident: ComponentId, name: str, desc: str,
-                 enabled: bool, selected: bool, visible: bool,
-                 priority: float, hook_path: str,
-                 dependencies: List[ComponentId],
-                 enhances: Set[ComponentId], packages: Optional[set] = None) -> None:
-        super().__init__(ident, name, desc, desc, enabled, selected,
-                         visible, priority, dependencies)
+    def __init__(
+        self,
+        ident: ComponentId,
+        name: str,
+        desc: str,
+        enabled: bool,
+        selected: bool,
+        visible: bool,
+        priority: float,
+        hook_path: str,
+        dependencies: List[ComponentId],
+        enhances: Set[ComponentId],
+        packages: Optional[set] = None,
+    ) -> None:
+        super().__init__(ident, name, desc, desc, enabled, selected, visible, priority, dependencies)
         self.hook_path = hook_path
         self.enhances = enhances
         self.__task_packages = packages or set()
+        self.ctype = ComponentType.tasksel
 
     @property
     def tasksel_name(self) -> str:
@@ -73,8 +82,11 @@ class Task(Component):
         if len(self.__task_packages) == 0:
             return False
         installed_task_packages = self.__task_packages.intersection(installedpkgs)
-        percentage = float(len(installed_task_packages)) / float(
-            len(self.__task_packages)) * 100 if self.__task_packages else 100
+        percentage = (
+            float(len(installed_task_packages)) / float(len(self.__task_packages)) * 100
+            if self.__task_packages
+            else 100
+        )
         return percentage > 70
 
     @staticmethod
@@ -82,7 +94,13 @@ class Task(Component):
         return Task.name_by_id.get(ident, ident)
 
     def get_task_packages(self) -> None:
-        result = subprocess.run(f'tasksel --task-packages {self.ident}', shell=True,
-                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=False)
-        self.__task_packages = {bytestring.decode() for bytestring in
-                                result.stdout.split()} if result.returncode == 0 else set()
+        result = subprocess.run(
+            f'tasksel --task-packages {self.ident}',
+            shell=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+        self.__task_packages = (
+            {bytestring.decode() for bytestring in result.stdout.split()} if result.returncode == 0 else set()
+        )

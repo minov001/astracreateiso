@@ -2,8 +2,8 @@ import os
 from distutils.dir_util import copy_tree
 from pathlib import Path
 from shutil import copyfile, copytree
-from typing import Optional, Dict
 from socket import gethostname
+from typing import Optional, Dict
 
 from aptsources import sourceslist
 
@@ -49,46 +49,49 @@ class DiskInstall:
         Logger.log('Mounting partitions')
         SettingsManager.storage().kickstart_storage_module.storage.synchronize()
         mount_data = SettingsManager.storage().current_template.storage_state.mounting_partitions()
-        mount_data = sorted(mount_data,
-                            key=lambda item: item.mountpoint)
+        mount_data = sorted(mount_data, key=lambda item: item.mountpoint)
         target_path = SettingsManager.disk.target_path.rstrip('/')
         run_command(f'mkdir -p {target_path}')
 
         for data in mount_data:
-            mountpoint = '{target_path}/{mountpoint}'.format(target_path=target_path,
-                                                             mountpoint=data.mountpoint.lstrip('/'))
+            mountpoint = '{target_path}/{mountpoint}'.format(
+                target_path=target_path, mountpoint=data.mountpoint.lstrip('/')
+            )
             run_command(f'mkdir -p {mountpoint}')
             run_command(f'mount {data.target} {mountpoint}')
 
     def __umount_partitions(self) -> None:
         Logger.log('Unmounting partitions')
         mount_data = SettingsManager.storage().current_template.storage_state.mounting_partitions()
-        mount_data = sorted(mount_data,
-                            key=lambda item: item.mountpoint)
+        mount_data = sorted(mount_data, key=lambda item: item.mountpoint)
         target_path = SettingsManager.disk.target_path.rstrip('/')
 
         for data in mount_data:
-            mountpoint = '{target_path}/{mountpoint}'.format(target_path=target_path,
-                                                             mountpoint=data.mountpoint.lstrip('/'))
+            mountpoint = '{target_path}/{mountpoint}'.format(
+                target_path=target_path, mountpoint=data.mountpoint.lstrip('/')
+            )
             run_command(f'umount -R {mountpoint}')
 
     def enable_composit_manager(self) -> None:
         selected_features = {feature.ident for feature in SettingsManager.security.selected_features()}
         if 'custom-enable-composit' in selected_features:
-            has_fly_task = any(task.ident == "Fly" for task in SettingsManager.components.components)
-            path = self.chroot.path('/tmp')
-            if os.path.exists('/tmp/composit-manager-enabled') and has_fly_task:
-                run_command(f'cp /tmp/composit-manager-enabled {path}')
+            has_fly_task = any(task.ident == 'Fly' for task in SettingsManager.components.components)
+            path = self.chroot.path(Utils.get_tmp_dir())
+            composit_manager_dir = Utils.get_path_tmp_dir() / 'composit-manager-enabled'
+            if os.path.exists(composit_manager_dir) and has_fly_task:
+                run_command(f'cp {composit_manager_dir} {path}')
                 Logger.log('Composit manager enabled')
 
     def debootstrap(self) -> None:
         Logger.log('Running debootstrap')
-        arguments = ['--no-check-gpg',
-                     f'--arch={SettingsManager.systeminfo.arch}',
-                     f'--components={SettingsManager.disk.debootstrap.components.replace(" ", ",")}',
-                     SettingsManager.disk.debootstrap.suite,
-                     SettingsManager.disk.target_path,
-                     SettingsManager.disk.debootstrap.url]
+        arguments = [
+            '--no-check-gpg',
+            f'--arch={SettingsManager.systeminfo.arch}',
+            f'--components={SettingsManager.disk.debootstrap.components.replace(" ", ",")}',
+            SettingsManager.disk.debootstrap.suite,
+            SettingsManager.disk.target_path,
+            SettingsManager.disk.debootstrap.url,
+        ]
         run_debootstrap(arguments, SettingsManager.disk.use_eatmydata)
 
     def mount_filesystems(self) -> None:
@@ -100,8 +103,9 @@ class DiskInstall:
         run_command(f'mount --make-rslave {SettingsManager.disk.target_path}/dev')
         run_command(f'mount --bind /run {SettingsManager.disk.target_path}/run')
         run_command(f'mount --make-rslave {SettingsManager.disk.target_path}/run')
-        run_command(f'mount -t efivarfs none {SettingsManager.disk.target_path}/sys/firmware/efi/efivars',
-                    expect_success=False)
+        run_command(
+            f'mount -t efivarfs none {SettingsManager.disk.target_path}/sys/firmware/efi/efivars', expect_success=False
+        )
 
     def mount_nfs(self) -> None:
         if not SettingsManager.nfs_settings:
@@ -109,15 +113,14 @@ class DiskInstall:
         if SettingsManager.nfs_settings.enabled:
             Logger.log('Mount nfs filesystems inside chroot')
             update_path = Path(SettingsManager.disk.target_path)
-            new_path = update_path / SettingsManager.nfs_settings.host_mount_path.lstrip("/")
+            new_path = update_path / SettingsManager.nfs_settings.host_mount_path.lstrip('/')
             run_command(f'mkdir -p {new_path}')
             run_command(f'mount --bind {SettingsManager.nfs_settings.host_mount_path} {new_path}')
             run_command(f'mount --make-rslave {new_path}')
 
     def umount_filesystems(self) -> None:
         Logger.log('Unmounting host filesystems inside chroot')
-        run_command(f'umount -R {SettingsManager.disk.target_path}/sys/firmware/efi/efivars',
-                    expect_success=False)
+        run_command(f'umount -R {SettingsManager.disk.target_path}/sys/firmware/efi/efivars', expect_success=False)
         run_command(f'umount -R {SettingsManager.disk.target_path}/run', expect_success=False)
         run_command(f'umount -R {SettingsManager.disk.target_path}/dev', expect_success=False)
         run_command(f'umount -R {SettingsManager.disk.target_path}/sys', expect_success=False)
@@ -142,11 +145,16 @@ class DiskInstall:
             cdrom_path = run_command("mount | grep /dev/sr0 | awk '{print $3}'").stdout[0]
         except (RunCommandException, IndexError):
             cdrom_path = None
-        if not cdrom_path or (cdrom_path not in SettingsManager.disk.custom_source.url and
-                              not SettingsManager.disk.custom_source.is_cdrom()):
+        if not cdrom_path or (
+            cdrom_path not in SettingsManager.disk.custom_source.url
+            and not SettingsManager.disk.custom_source.is_cdrom()
+        ):
             sources.append(SettingsManager.disk.custom_source.full_url)
         if sources:
-            if SettingsManager.disk.debootstrap.full_url not in sources and not SettingsManager.disk.debootstrap.is_cdrom():
+            if (
+                SettingsManager.disk.debootstrap.full_url not in sources
+                and not SettingsManager.disk.debootstrap.is_cdrom()
+            ):
                 sources.append(SettingsManager.disk.debootstrap.full_url)
             self.chroot.create_file('/etc/apt/sources.list', '\n'.join(sources))
         try:
@@ -159,7 +167,8 @@ class DiskInstall:
             Logger.log('Adding cdrom')
             run_command(f'mkdir -p {SettingsManager.disk.target_path}/media/cdrom')
             run_command(
-                f'mount --bind {SettingsManager.disk.debootstrap.path} {SettingsManager.disk.target_path}/media/cdrom')
+                f'mount --bind {SettingsManager.disk.debootstrap.path} {SettingsManager.disk.target_path}/media/cdrom'
+            )
             self.chroot.run_command('apt-cdrom add --no-mount')
             if SettingsManager.disk.override_sources:
                 self.__replace_sources()
@@ -169,14 +178,15 @@ class DiskInstall:
         self.chroot.apt_get_update()
         self.chroot.apt_get_dist_upgrade()
         # busybox нужен для генерации initramfs, проявляется при установке с базовыми средствами
-        self.chroot.apt_get_install(['locales',
-                                     'busybox',
-                                     'tasksel'])
+        self.chroot.apt_get_install(['locales', 'busybox', 'tasksel'])
 
     def prepare_eatmydata(self) -> None:
         Logger.log('Preparing eatmydata')
-        if SettingsManager.disk.use_eatmydata and \
-                SettingsManager.systeminfo.arch == 'amd64' and not SettingsManager.systeminfo.oem:
+        if (
+            SettingsManager.disk.use_eatmydata
+            and SettingsManager.systeminfo.arch == 'amd64'
+            and not SettingsManager.systeminfo.oem
+        ):
             run_command('mkdir -p /eatmydata')
             run_command('cp /usr/lib/x86_64-linux-gnu/libeatmydata* /eatmydata')
             run_command(f'mkdir -p {SettingsManager.disk.target_path}/eatmydata')
@@ -216,17 +226,19 @@ class DiskInstall:
         self.remove_installer_gpg_keys()
         self.remove_eatmydata()
         self.umount_filesystems()
-        self.uncheck_liveiso()
+        # Disable this so it is block by BT-95831
+        # TODO: change using GLib to pydbus in all project
+        # self.uncheck_liveiso()
         self.umount()
         self.reboot()
 
     def handle_imsm(self) -> None:
         # For some reason we should write script as late as we can
         from astra_installer.settings.tasks import TasksSetting
-        if (SettingsManager.storage().kickstart_storage_module.partitioning_module.
-                storage.fsset.write_imsm_assembling_script(SettingsManager.disk.target_path,
-                                                           SettingsManager.components.trycast(
-                                                               TasksSetting).hooks_path)):
+
+        if SettingsManager.storage().kickstart_storage_module.partitioning_module.storage.fsset.write_imsm_assembling_script(  # noqa: E501
+            SettingsManager.disk.target_path, SettingsManager.components.trycast(TasksSetting).hooks_path
+        ):
             Logger.log('Write IMSM assembling script')
             self.chroot.run_command('update-initramfs -u')
 
@@ -254,12 +266,17 @@ class DiskInstall:
 
     def write_resume(self) -> None:
         Logger.log('Writing resume device')
-        swap_devices = SettingsManager.storage().current_template.storage_state.partition_module.storage.fsset.swap_devices
+        swap_devices = (
+            SettingsManager.storage().current_template.storage_state.partition_module.storage.fsset.swap_devices
+        )
         if swap_devices:
             resume_device = max(swap_devices, key=lambda x: x.size)
             resume_conf = f'RESUME={resume_device.fstab_spec}'
             # disable resume swap device for swapfile for update-initramfs without errors
-            if resume_device._type == 'file' and SettingsManager.storage().current_template.storage_state.swap.file.is_enabled:
+            if (
+                resume_device._type == 'file'
+                and SettingsManager.storage().current_template.storage_state.swap.file.is_enabled
+            ):
                 resume_conf = '#' + resume_conf
             self.chroot.create_file('/etc/initramfs-tools/conf.d/resume', resume_conf)
 
@@ -283,8 +300,7 @@ class DiskInstall:
         SystemLogSaver.save_logs('/var/log/astra-installer/finish')
         copyfile(Logger.file, f'{target}/var/log/astra-installer.log')
         copytree('/var/log/astra-installer', f'{target}/var/log/astra-installer')
-        safe_exec(copyfile, '/var/log/astra-installer-preseed.yaml',
-                  f'{target}/var/log/astra-installer-preseed.yaml')
+        safe_exec(copyfile, '/var/log/astra-installer-preseed.yaml', f'{target}/var/log/astra-installer-preseed.yaml')
 
     def cleanup(self) -> None:
         Logger.log('Cleaning up installed system')
@@ -309,8 +325,9 @@ class DiskInstall:
         remove_folder('/eatmydata')
 
     def fix_apt_gpg_skew_clock(self) -> None:
-        self.chroot.create_file('/etc/apt/apt.conf.d/00IgnoreTimeConflict',
-                                'Acquire::gpgv::Options { "--ignore-time-conflict"; };')
+        self.chroot.create_file(
+            '/etc/apt/apt.conf.d/00IgnoreTimeConflict', 'Acquire::gpgv::Options { "--ignore-time-conflict"; };'
+        )
 
     def undo_fix_apt_gpg_skew_clock(self) -> None:
         self.chroot.remove_file('/etc/apt/apt.conf.d/00IgnoreTimeConflict')
@@ -328,21 +345,20 @@ class DiskInstall:
         if self.chroot.is_file_exists('/usr/share/plymouth/themes/astra-theme'):
             # edit grub config file
             try:
-                with open(f'{target}/etc/default/grub', 'r+') as grub_config:
+                default_grub_path = f'{target}/etc/default/grub'
+                with open(default_grub_path, 'r') as grub_config:
                     lines = grub_config.readlines()
                     lines = [line.replace('quiet', 'quiet splash') for line in lines]
-                    # jump to the beginning of the file
-                    grub_config.seek(0)
-                    grub_config.writelines(lines)
-            except Exception as e:
+                Utils.safe_write_file(default_grub_path, ''.join(lines))
+            except (FileNotFoundError, OSError) as e:
                 Logger.log(str(e))
             # set current theme
             self.chroot.run_command('plymouth-set-default-theme -R astra-theme')
             # dirty hack for logo
             if self.chroot.is_file_exists('/usr/share/plymouth/debian-logo_orig.png'):
                 copyfile(
-                    f'{target}/usr/share/plymouth/debian-logo_orig.png',
-                    f'{target}/usr/share/plymouth/debian-logo.png')
+                    f'{target}/usr/share/plymouth/debian-logo_orig.png', f'{target}/usr/share/plymouth/debian-logo.png'
+                )
             self.chroot.run_command('update-grub2')
             self.chroot.run_command('update-initramfs -u')
 
@@ -365,9 +381,11 @@ class DiskInstall:
     def uncheck_liveiso(self) -> None:
         # diconnect signal for LiveISO status checker
         if SettingsManager.disk.live_iso_status_checker.drive_disabled.has_receivers_for(
-                SettingsManager.disk.live_iso_status_checker):
+            SettingsManager.disk.live_iso_status_checker
+        ):
             SettingsManager.disk.live_iso_status_checker.drive_disabled.disconnect(
-                SettingsManager.disk.live_iso_status_checker)
+                SettingsManager.disk.live_iso_status_checker
+            )
         SettingsManager.disk.live_iso_status_checker.quit()
 
     @staticmethod

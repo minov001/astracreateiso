@@ -26,14 +26,15 @@ if TYPE_CHECKING:
     from astra_installer.setup.common.tasks import TasksInstall
     from astra_installer.setup.common.timezone import TimezoneInstall
     from astra_installer.setup.common.user_setup import UserSetup
+    from astra_installer.setup.common.rescue_mode import RescueModeInstall
 
 
 class StepStatus(Enum):
-    PENDING = "pending"
-    RUNNING = "running"
-    COMPLETED = "completed"
-    SKIPPED = "skipped"
-    FAILED = "failed"
+    PENDING = 'pending'
+    RUNNING = 'running'
+    COMPLETED = 'completed'
+    SKIPPED = 'skipped'
+    FAILED = 'failed'
 
 
 @dataclass(frozen=True)
@@ -75,7 +76,7 @@ class ProgressStep:
         self.status = StepStatus.COMPLETED
 
     def __str__(self) -> str:
-        return f"{self.name} with status: {self.status.value}"
+        return f'{self.name} with status: {self.status.value}'
 
 
 class ProgressCalculator:
@@ -121,17 +122,14 @@ class ProgressCalculator:
 
         # Построение непрерывных диапазонов прогресса
         current_progress = 0
-        for i, (step, progress, _) in enumerate(step_progress_data):
+        for i, (step, progress, __) in enumerate(step_progress_data):
             end_progress = current_progress + progress
 
             # Для последнего шага гарантируем достижение 100%
             if i == len(step_progress_data) - 1:
                 end_progress = target_total
 
-            self._progress_ranges[step.name] = ProgressRange(
-                start=current_progress,
-                end=end_progress
-            )
+            self._progress_ranges[step.name] = ProgressRange(start=current_progress, end=end_progress)
             current_progress = end_progress
 
     def get_progress_range(self, step: ProgressStep) -> ProgressRange:
@@ -173,18 +171,14 @@ class InstallationBuilder:
 
 
 class InstallationExecutor:
-
-    def __init__(
-            self,
-            active_steps: List[ProgressStep],
-            progress_calc: ProgressCalculator,
-    ):
+    def __init__(self, active_steps: List[ProgressStep], progress_calc: ProgressCalculator):
         self._active_steps = active_steps
         self._progress_calc = progress_calc
         self._status = InstallationStatus()
         self._current_step_index = 0
 
-    def execute(self) -> bool:
+    def execute(self, exit_with_code: bool = False) -> bool:
+        self._status.exit_with_code = exit_with_code
         try:
             for step in self._active_steps:
                 Logger.log(f'Start {step}')
@@ -194,8 +188,11 @@ class InstallationExecutor:
             ProgressManager.finished(self._status.success())
             return True
 
-        except:
-            Logger.log(traceback.format_exc())
+        except Exception:
+            error = traceback.format_exc()
+            Logger.log(error)
+            if self._status.exit_with_code:
+                self._status.error_text = error
             ProgressManager.finished(self._status.fail())
             return False
 
@@ -203,9 +200,7 @@ class InstallationExecutor:
         progress_range = self._progress_calc.get_progress_range(step)
 
         ProgressManager.change_progress(
-            math.floor(progress_range.start),
-            math.floor(progress_range.end),
-            step.description
+            math.floor(progress_range.start), math.floor(progress_range.end), step.description
         )
 
         step.execute()
@@ -217,174 +212,120 @@ class StepFactory:
         def action():
             pass
 
-        return ProgressStep(
-            name="dummy_step",
-            description="",
-            action=action,
-            weight=1
-        )
+        return ProgressStep(name='dummy_step', description='', action=action, weight=1)
 
     @staticmethod
     def time_sync(ntp: 'NtpInstall') -> ProgressStep:
-        return ProgressStep(
-            name="time_sync",
-            description="",
-            action=ntp.sync_time,
-            weight=1
-        )
+        return ProgressStep(name='time_sync', description='', action=ntp.sync_time, weight=1)
 
     @staticmethod
     def kscreen_save(kscreen_manager: 'KScreenManagerInstall') -> ProgressStep:
-        return ProgressStep(
-            name="kscreen",
-            description="",
-            action=kscreen_manager.save,
-            weight=1
-        )
+        return ProgressStep(name='kscreen', description='', action=kscreen_manager.save, weight=1)
 
     @staticmethod
     def early_command(disk: 'DiskInstall') -> ProgressStep:
         return ProgressStep(
-            name="early_command",
-            description=_("Run user commands before install"),
+            name='early_command',
+            description=_('Run user commands before install'),
             action=disk.run_early_command,
-            weight=1.0
+            weight=1.0,
         )
 
     @staticmethod
     def partition(disk: 'DiskInstall') -> ProgressStep:
         return ProgressStep(
-            name="partition",
-            description=_("Disk partitioning"),
-            action=disk.create_partitions,
-            weight=1.0
+            name='partition', description=_('Disk partitioning'), action=disk.create_partitions, weight=1.0
         )
 
     @staticmethod
     def mount(disk: 'DiskInstall') -> ProgressStep:
-        return ProgressStep(
-            name="mount",
-            description=_("Disk partitioning"),
-            action=disk.mount_partitions,
-            weight=1.0
-        )
+        return ProgressStep(name='mount', description=_('Disk partitioning'), action=disk.mount_partitions, weight=1.0)
 
     @staticmethod
     def debootstrap(disk: 'DiskInstall') -> ProgressStep:
         return ProgressStep(
-            name="debootstrap",
-            description=_("Preparing for installation"),
-            action=disk.debootstrap,
-            weight=28.0
+            name='debootstrap', description=_('Preparing for installation'), action=disk.debootstrap, weight=28.0
         )
 
     @staticmethod
     def chroot(disk: 'DiskInstall') -> ProgressStep:
         return ProgressStep(
-            name="chroot",
-            description=_("Preparing the environment"),
-            action=disk.make_chroot,
-            weight=1.0
+            name='chroot', description=_('Preparing the environment'), action=disk.make_chroot, weight=1.0
         )
 
     @staticmethod
     def install_default_answers(tasks: 'TasksInstall') -> ProgressStep:
         return ProgressStep(
-            name="dpkg",
-            description=_("Preparing the environment"),
-            action=tasks.install_default_answers,
-            weight=1.0
+            name='dpkg', description=_('Preparing the environment'), action=tasks.install_default_answers, weight=1.0
         )
 
     @staticmethod
     def write_configs(disk: 'DiskInstall') -> ProgressStep:
         return ProgressStep(
-            name="configs",
-            description=_('Recording a markup template'),
-            action=disk.write_configs,
-            weight=1.0
+            name='configs', description=_('Recording a markup template'), action=disk.write_configs, weight=1.0
         )
 
     @staticmethod
     def timezone(timezone: 'TimezoneInstall') -> ProgressStep:
-        return ProgressStep(
-            name="timezone",
-            description=_('Setting timezone'),
-            action=timezone.install,
-            weight=1.0
-        )
+        return ProgressStep(name='timezone', description=_('Setting timezone'), action=timezone.install, weight=1.0)
 
     @staticmethod
     def hostname(hostname: 'HostnameInstall') -> ProgressStep:
-        return ProgressStep(
-            name="hostname",
-            description=_('Setting hostname'),
-            action=hostname.install,
-            weight=1.0
-        )
+        return ProgressStep(name='hostname', description=_('Setting hostname'), action=hostname.install, weight=1.0)
 
     @staticmethod
     def locale(locale: 'LocaleInstall') -> ProgressStep:
         return ProgressStep(
-            name="locale",
-            description=_('Setting language and regional standards'),
-            action=locale.install,
-            weight=1.0
+            name='locale', description=_('Setting language and regional standards'), action=locale.install, weight=1.0
         )
 
     @staticmethod
     def early_command_in_target(disk: 'DiskInstall') -> ProgressStep:
         return ProgressStep(
-            name="early_command_in_target",
+            name='early_command_in_target',
             description=_('Run user commands in the target system'),
             action=disk.run_early_command_in_target,
-            weight=1.0
+            weight=1.0,
         )
 
     @staticmethod
     def composit_manager(disk: 'DiskInstall') -> ProgressStep:
         return ProgressStep(
-            name="composit",
+            name='composit',
             description=_('Installing selected components'),
             action=disk.enable_composit_manager,
-            weight=1.0
+            weight=1.0,
         )
 
     @staticmethod
     def tasks(tasks: 'TasksInstall') -> ProgressStep:
         return ProgressStep(
-            name="tasks",
-            description=_('Installing selected components'),
-            action=tasks.install,
-            weight=40.0
+            name='tasks', description=_('Installing selected components'), action=tasks.install, weight=40.0
         )
 
     @staticmethod
     def bootloader(grub: 'GrubInstall') -> ProgressStep:
         return ProgressStep(
-            name="bootloader",
-            description=_('Bootloader installation'),
-            action=grub.install,
-            weight=1.0
+            name='bootloader', description=_('Bootloader installation'), action=grub.install, weight=1.0
         )
 
     @staticmethod
     def additional_packages(additional_packages: 'AdditionalPackagesInstall') -> ProgressStep:
         return ProgressStep(
-            name="additional_packages",
+            name='additional_packages',
             description=_('Installing additional packages'),
             action=additional_packages.install,
-            weight=1.0
+            weight=1.0,
         )
 
     @staticmethod
     def product_package(product_package: 'ProductPackageInstall') -> ProgressStep:
         return ProgressStep(
-            name="product_package",
+            name='product_package',
             description=_('Installing selected components'),
             action=product_package.install,
             weight=1.0,
-            hold=True
+            hold=True,
         )
 
     @staticmethod
@@ -393,13 +334,7 @@ class StepFactory:
             user.setup()
             additional_users.setup()
 
-        return ProgressStep(
-            name="users",
-            description=_('Creating users'),
-            action=action,
-            weight=1.0,
-            hold=True
-        )
+        return ProgressStep(name='users', description=_('Creating users'), action=action, weight=1.0, hold=True)
 
     @staticmethod
     def system_mode(security: 'SecurityInstall', disk: 'DiskInstall') -> ProgressStep:
@@ -408,17 +343,18 @@ class StepFactory:
             disk.run_postinstall()
 
         return ProgressStep(
-            name="system_mode",
-            description=_('Finalizing installation'),
-            action=action,
-            weight=4.0,
-            hold=True
+            name='system_mode', description=_('Finalizing installation'), action=action, weight=4.0, hold=True
         )
 
     @staticmethod
-    def finalize(network_manager: 'NetworkManagerInstall', oem: 'OEMInstall', layout: 'LayoutInstall',
-                 tasks: 'TasksInstall', ntp: 'NtpInstall',
-                 nfs_install: 'NfsInstall') -> ProgressStep:
+    def finalize(
+        network_manager: 'NetworkManagerInstall',
+        oem: 'OEMInstall',
+        layout: 'LayoutInstall',
+        tasks: 'TasksInstall',
+        ntp: 'NtpInstall',
+        nfs_install: 'NfsInstall',
+    ) -> ProgressStep:
         def action():
             network_manager.install()
             oem.install()
@@ -427,66 +363,46 @@ class StepFactory:
             ntp.install()
             nfs_install.install()
 
-        return ProgressStep(
-            name="finalize",
-            description=_('Finalizing installation'),
-            action=action,
-            weight=1
-        )
+        return ProgressStep(name='finalize', description=_('Finalizing installation'), action=action, weight=1)
 
     @staticmethod
     def kscreen_install(kscreen_manager: 'KScreenManagerInstall') -> ProgressStep:
         return ProgressStep(
-            name="kscreen",
-            description=_('Finalizing installation'),
-            action=kscreen_manager.install,
-            weight=1
+            name='kscreen', description=_('Finalizing installation'), action=kscreen_manager.install, weight=1
         )
 
     @staticmethod
     def security_settings(security: 'SecurityInstall') -> ProgressStep:
         return ProgressStep(
-            name="security_settings",
+            name='security_settings',
             description=_('Finalizing installation'),
             action=security.apply_security_features,
             weight=2.0,
-            hold=True
+            hold=True,
         )
 
     @staticmethod
     def handle_imsm(disk: 'DiskInstall') -> ProgressStep:
         return ProgressStep(
-            name="handle_imsm",
-            description=_('Finalizing installation'),
-            action=disk.handle_imsm,
-            weight=1.0
+            name='handle_imsm', description=_('Finalizing installation'), action=disk.handle_imsm, weight=1.0
         )
 
     @staticmethod
     def create_swap_file(disk: 'DiskInstall') -> ProgressStep:
         return ProgressStep(
-            name="swap_file",
-            description=_('Finalizing installation'),
-            action=disk.create_swapfile,
-            weight=1.0
+            name='swap_file', description=_('Finalizing installation'), action=disk.create_swapfile, weight=1.0
         )
 
     @staticmethod
     def write_resume(disk: 'DiskInstall') -> ProgressStep:
         return ProgressStep(
-            name="write_resume",
-            description=_('Finalizing installation'),
-            action=disk.write_resume,
-            weight=1.0
+            name='write_resume', description=_('Finalizing installation'), action=disk.write_resume, weight=1.0
         )
 
     @staticmethod
     def update_grub(disk: 'DiskInstall'):
         return ProgressStep(
-            name="bootloader",
-            description=_('Finalizing installation'),
-            action=disk.update_grub,
-            weight=1.0
+            name='bootloader', description=_('Finalizing installation'), action=disk.update_grub, weight=1.0
         )
 
     @staticmethod
@@ -502,11 +418,7 @@ class StepFactory:
             disk.plymouth_activate()
 
         return ProgressStep(
-            name="finalize_stage_two",
-            description=_('Finalizing installation'),
-            action=action,
-            weight=1.0,
-            hold=True
+            name='finalize_stage_two', description=_('Finalizing installation'), action=action, weight=1.0, hold=True
         )
 
     @staticmethod
@@ -516,43 +428,38 @@ class StepFactory:
             disk.remove_eatmydata()
 
         return ProgressStep(
-            name="remove_eatmydata",
-            description=_('Finalizing installation'),
-            action=action,
-            weight=1.0
+            name='remove_eatmydata', description=_('Finalizing installation'), action=action, weight=1.0
         )
 
     @staticmethod
     def umount(disk: 'DiskInstall') -> ProgressStep:
         def action():
             disk.umount_filesystems()
-            disk.uncheck_liveiso()
+            # Disable this so it is block by BT-95831
+            # TODO: change using GLib to pydbus in all project
+            # disk.uncheck_liveiso()
             disk.umount()
 
-        return ProgressStep(
-            name="umount",
-            description=_('Finalizing installation'),
-            action=action,
-            weight=1.0
-        )
+        return ProgressStep(name='umount', description=_('Finalizing installation'), action=action, weight=1.0)
 
     @staticmethod
     def reboot(disk: 'DiskInstall') -> ProgressStep:
-        return ProgressStep(
-            name="reboot",
-            description=_('Finalizing installation'),
-            action=disk.reboot,
-            weight=1.0
-        )
+        return ProgressStep(name='reboot', description=_('Finalizing installation'), action=disk.reboot, weight=1.0)
 
     @staticmethod
     def mount_parsecfs(security: 'SecurityInstall') -> ProgressStep:
         return ProgressStep(
-            name="mount_parsecfs",
+            name='mount_parsecfs',
             description=_('Mount parsecfs for setup security features'),
             action=security.mount_parsecfs,
             weight=1.0,
-            hold=True
+            hold=True,
+        )
+
+    @staticmethod
+    def rescue_install(rescue: 'RescueModeInstall') -> ProgressStep:
+        return ProgressStep(
+            name='rescue', description=_('Installing the rescue utility'), action=rescue.install, weight=1.0
         )
 
     @staticmethod

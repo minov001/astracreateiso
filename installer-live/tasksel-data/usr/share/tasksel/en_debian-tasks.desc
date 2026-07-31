@@ -153,6 +153,7 @@ Packages: list
  gstreamer1.0-plugins-good
  gstreamer1.0-tools
  libgstreamer1.0-0
+ fly-captive-portal-notifier
 Test-new-install: mark mark
 
 Task: Fly-admin-postgres

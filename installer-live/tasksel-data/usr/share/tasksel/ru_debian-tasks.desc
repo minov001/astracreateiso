@@ -153,8 +153,7 @@ Packages: list
  gstreamer1.0-plugins-good
  gstreamer1.0-tools
  libgstreamer1.0-0
- df-anicursor
- df-check-kerberos
+ fly-captive-portal-notifier
 Test-new-install: mark mark
 
 Task: Fly-admin-postgres
@@ -501,7 +500,6 @@ Packages: list
   hardinfo2
   dmidecode
   fwupd
-  iperf3
   mesa-utils
   sysbench
   udisks2

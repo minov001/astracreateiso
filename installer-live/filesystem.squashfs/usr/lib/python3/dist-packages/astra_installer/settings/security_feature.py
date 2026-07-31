@@ -1,15 +1,12 @@
 from typing import List
 
 from astra_installer.commands import is_security_feature_enabled
-from astra_installer.settings.component import Component, ComponentId
+from astra_installer.settings.component import Component, ComponentId, ComponentType
 from astra_installer.translator import _
 
 
 class Executable:
-    def __init__(self,
-                 path: str,
-                 chrooted: bool = False,
-                 use_username: bool = False) -> None:
+    def __init__(self, path: str, chrooted: bool = False, use_username: bool = False) -> None:
         self.path = path
         self.chrooted = chrooted
         self.use_username = use_username
@@ -65,16 +62,26 @@ class SecurityFeature(Component):
         'custom-transfer-system-to-btrfs-subvolume': 'Transfer system to btrfs subvolume',
     }
 
-    def __init__(self, ident: ComponentId, name: str, desc: str,
-                 full_desc: str, enabled: bool, selected: bool, visible: bool,
-                 priority: float, dependencies: List[ComponentId],
-                 executable: Executable, packages: List[str],
-                 tasks: List[ComponentId]) -> None:
-        super().__init__(ident, name, desc, full_desc, enabled, selected, visible,
-                         priority, dependencies)
+    def __init__(
+        self,
+        ident: ComponentId,
+        name: str,
+        desc: str,
+        full_desc: str,
+        enabled: bool,
+        selected: bool,
+        visible: bool,
+        priority: float,
+        dependencies: List[ComponentId],
+        executable: Executable,
+        packages: List[str],
+        tasks: List[ComponentId],
+    ) -> None:
+        super().__init__(ident, name, desc, full_desc, enabled, selected, visible, priority, dependencies)
         self.executable = executable
         self.packages = packages
         self.tasks = tasks
+        self.ctype = ComponentType.security
 
     def is_active(self) -> bool:
         return is_security_feature_enabled(self.executable.path, self.executable.chrooted)
@@ -82,9 +89,10 @@ class SecurityFeature(Component):
     @property
     def full_desc(self) -> str:
         if self.packages:
-            return _('If the corresponding OS components are not selected,\nthen the '
-                     'following packages with their dependencies will be installed:\n{packages}').format(
-                packages=','.join(self.packages))
+            return _(
+                'If the corresponding OS components are not selected,\nthen the '
+                'following packages with their dependencies will be installed:\n{packages}'
+            ).format(packages=','.join(self.packages))
         return super().full_desc
 
     @staticmethod
